@@ -1,0 +1,28 @@
+# Design notes
+
+## What we learned and what we did with it
+
+| Source | Idea | In our page |
+| --- | --- | --- |
+| [Duolingo: the learning path](https://blog.duolingo.com/new-duolingo-home-screen-design/) | One guided path, small units | One path, one "you are here" stop |
+| [Duolingo: core tabs redesign](https://blog.duolingo.com/core-tabs-redesign/) | Few text styles, consistent headers, space instead of boxes | Two fonts, matching unit headers, no boxes around content |
+| [Tim Gabe on YouTube: 500+ gamified apps](https://www.youtube.com/watch?v=LXX_qOA5D8E) | People like to finish what they started. Reward skill, not just showing up. Too many game features backfires | Unlit wires and "2 of 4 lit"; game points depend on the answer; no streaks |
+| [@apbuiltit on Instagram](https://www.instagram.com/reel/Dg0tyH9TI6_) | Drop emojis, pill badges and gradient buttons; commit to one look; use the accent rarely | Flat colour, and yellow only means "lit" |
+| [@charles.unemployed on Instagram](https://www.instagram.com/reel/DfxOhZmyLXz) | Icon weight should match text weight; use lighter surfaces for depth in dark mode | Bold icons; lighter panels in dark mode |
+| [@gaku on X](https://x.com/gaku/status/2135724759036141837) | Write the design rules down first | The rules below |
+| [r/UI_Design](https://www.reddit.com/r/UI_Design/comments/1xifkp9/what_is_it_about_aidesigned_interfaces_that_makes/) | AI-made pages feel busy and wordy | Short text, one job per screen |
+| [Krillion](https://krillion.io/) | Any right answer scores; rarer scores more | Same kind of rule, with our own name, prompts, art and scoring |
+
+## Rules
+
+- Units move from blue to purple. Yellow is only for finished things and points of light.
+- Round stop = lecture. Square stop = game.
+- Titles use Gabarito. Everything else uses Atkinson Hyperlegible Next, made for easy reading.
+- Long Shot's bars look like the odds a language model gives its next word: a few likely choices, then a long tail.
+
+## Credits
+
+- Gabarito and Atkinson Hyperlegible Next: SIL Open Font License (license files are in `fonts/`).
+- Icons and Dot the mascot: drawn for this project.
+- Curriculum and slide titles: our team document.
+- AI use: Claude Code helped research, write the code and draft the Long Shot prompts. The team still needs to review the answers.
