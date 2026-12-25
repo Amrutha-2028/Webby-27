@@ -18,7 +18,7 @@
 - Units move from blue to purple. Yellow is only for finished things and points of light.
 - Round stop = lecture. Square stop = game.
 - Titles use Gabarito. Everything else uses Atkinson Hyperlegible Next, made for easy reading.
-- Long Shot's bars look like the odds a language model gives its next word: a few likely choices, then a long tail.
+- Long Shot is its own place: a ridge at dusk, the same in light and dark mode. The slope is shaped like the odds a language model gives its next word: a few likely choices, then a long tail. Each answer is a light thrown along it, like a long-exposure photo. No mascot, boxes or chunky buttons there.
 
 ## Credits
 

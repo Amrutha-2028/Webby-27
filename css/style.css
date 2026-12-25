@@ -49,6 +49,7 @@ button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 main:focus, h1:focus { outline: none; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 16px; top: -80px; z-index: 50; background: var(--panel); padding: 12px 18px; border-radius: 10px; }
 .skip:focus { top: 12px; }
@@ -136,7 +137,7 @@ main:focus, h1:focus { outline: none; }
 .foot p { margin-right: auto; }
 
 /* Lecture and game screens fill the window */
-.player, .arena, .result { min-height: 100vh; min-height: 100dvh; background: var(--field); }
+.player, .result { min-height: 100vh; min-height: 100dvh; background: var(--field); }
 .player { display: flex; flex-direction: column; }
 .player-top { display: flex; align-items: center; gap: 18px; width: 100%; max-width: 1120px; margin: auto; margin-block: 0; padding: 14px 20px; }
 .ticks { display: flex; flex: 1; gap: 5px; }
@@ -162,46 +163,55 @@ main:focus, h1:focus { outline: none; }
 .lamp svg { width: 62px; }
 @keyframes light { from { background: var(--off); box-shadow: 0 13px 0 var(--off-edge), 0 6px 0 0 transparent; } }
 
-/* Long Shot */
-.arena { padding-bottom: 48px; }
-.game-name { margin-right: auto; font: 800 22px/1.1 var(--display); }
-.game-name span { margin-left: 10px; color: var(--soft); font: 400 16px/1 var(--body); }
-.score { font: 800 34px/1 var(--display); }
-.field { position: relative; width: min(100% - 40px, 1080px); height: clamp(150px, 27vh, 250px); margin: 34px auto 0; border-bottom: 4px solid var(--ink); }
-.bars { display: flex; align-items: flex-end; gap: 3px; height: 100%; }
-.bars i { flex: 1; border-radius: 4px 4px 0 0; background: var(--c); }
-.bars .lit { background: var(--lit); box-shadow: 0 0 0 2px var(--lit-edge); }
-.flyer { position: absolute; left: 0; bottom: -2px; width: 62px; }
-.axis { display: flex; justify-content: space-between; width: min(100% - 40px, 1080px); margin: 8px auto 0; font-weight: 600; font-size: 15px; }
-.ask { width: min(100% - 40px, 680px); margin: 26px auto 0; text-align: center; }
-.ask h1 { font-size: clamp(29px, 5vw, 46px); }
-.ask h1 + p { margin: 12px 0 22px; font-size: 18px; }
-.step { margin-bottom: 8px; color: var(--soft); }
-#go { display: grid; justify-items: center; gap: 18px; }
-.check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
-.check input { width: 22px; height: 22px; accent-color: var(--c); }
-#answer { display: flex; gap: 12px; margin-top: 24px; }
-#guess { flex: 1; height: 58px; padding: 0 20px; border: 3px solid var(--c); border-radius: 16px; background: var(--panel); font-size: 20px; }
-#guess:focus { outline: 3px solid var(--ink); outline-offset: 2px; }
-.hint { min-height: 26px; margin-top: 14px; color: var(--soft); }
-.under { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 10px; }
-.under p { min-width: 92px; text-align: left; font-variant-numeric: tabular-nums; }
-.fuse { flex: 1; height: 12px; border-radius: 6px; background: var(--off); overflow: hidden; }
-.fuse i { display: block; width: 100%; height: 100%; border-radius: 6px; background: var(--c); transition: width 1s linear; }
-.board, .recap { width: min(100% - 40px, 1080px); margin: 42px auto 0; }
-.board h2 { font-size: 22px; }
-.tiers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin-top: 16px; }
-.tier { padding-top: 12px; border-top: 6px solid var(--off); }
-.tier.mine { border-color: var(--lit); }
-.tier h3 { margin-bottom: 8px; font-size: 18px; }
-.tier li { padding: 3px 0; line-height: 1.3; overflow-wrap: break-word; }
-.tier .you { width: fit-content; margin-left: -8px; padding: 3px 8px; border-radius: 7px; background: var(--lit); color: var(--on-lit); font-weight: 700; }
-.fine { margin-top: 24px; color: var(--soft); font-size: 15px; }
-.recap { max-width: 680px; }
-.recap li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 18px; padding: 14px 0; border-top: 2px solid var(--line); }
-.recap span { color: var(--soft); }
-.recap strong { grid-row: 2; font: 700 20px/1.2 var(--display); }
-.recap b { grid-area: 1 / 2 / 3 / 3; align-self: center; font: 800 28px/1 var(--display); }
+/* Long Shot: always dusk, in light and dark mode. The view is drawn in js/scene.js. */
+.arena { --ink: #f5f2ff; --soft: #c6bfea; --line: #ffffff1f; min-height: 100vh; min-height: 100dvh; background: #0e0b2b; color: var(--ink); }
+.view { position: relative; height: max(600px, 88vh); height: max(600px, 88svh); overflow: hidden; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; }
+.arena-top { position: relative; display: flex; align-items: center; gap: 10px; padding: 16px 24px 0 16px; }
+.game-name { margin-right: auto; font: 500 19px/1 var(--display); }
+.score { font: 500 27px/1 var(--display); font-variant-numeric: tabular-nums; }
+.ask { position: relative; width: min(100% - 40px, 660px); margin: clamp(10px, 5svh, 52px) auto 0; text-align: center; }
+.ask h1 { font-size: clamp(27px, 3.600vw, 42px); font-weight: 600; line-height: 1.14; }
+.ask .said::first-letter { text-transform: uppercase; }
+.ask small { font-size: .55em; font-weight: 500; color: var(--soft); }
+.ask h1 + p { max-width: 46ch; margin: 12px auto 24px; color: var(--soft); font-size: 18px; }
+.step { margin-bottom: 10px; color: var(--soft); }
+.arena .btn { min-height: 48px; padding: 8px 28px; border-radius: 24px; background: #f5f2ff; color: #1c1550; font-weight: 600; box-shadow: none; transition: background .15s; }
+.arena .btn:hover { filter: none; background: #fff; }
+.arena .btn:active { transform: scale(.98); }
+.arena .btn.quiet { background: #0e0b2b66; color: var(--ink); box-shadow: inset 0 0 0 1.500px #ffffff70; }
+.arena .btn.quiet:hover { background: #0e0b2ba6; }
+#go { display: grid; justify-items: center; gap: 10px; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--soft); }
+.check input { width: 18px; height: 18px; accent-color: #f5f2ff; }
+#answer { position: relative; max-width: 480px; margin: 20px auto 0; }
+#guess { width: 100%; height: 58px; padding: 0 48px; border: 0; background: none; color: var(--ink); font: 500 25px/1 var(--display); text-align: center; }
+#guess::placeholder { color: #c6bfeab8; }
+#guess:focus { outline: none; }
+#answer button { position: absolute; right: 0; top: 7px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; }
+#answer button:hover { background: #ffffff1f; }
+#answer button svg { width: 23px; }
+.line, .line i { display: block; height: 2px; }
+.line { background: #ffffff38; }
+.line i { background: var(--ink); transition: transform 1s linear; }
+#answer:focus-within .line { box-shadow: 0 1px 0 #ffffff70; }
+.hint { min-height: 26px; margin-top: 12px; }
+.under { display: flex; align-items: center; justify-content: center; gap: 18px; color: var(--soft); }
+#left { min-width: 3ch; font-variant-numeric: tabular-nums; }
+.ends { position: absolute; inset: auto 24px 14px; display: flex; justify-content: space-between; color: #a59dd6; font-size: 15px; }
+#names:not(:empty) + .ends { visibility: hidden; }
+#names span { position: absolute; font-weight: 600; font-size: 15px; white-space: nowrap; color: #ffe6a6; }
+.below:not(:empty) { max-width: 760px; margin: auto; padding: 32px 20px 72px; }
+.below h2 { margin-bottom: 14px; font-size: 21px; font-weight: 600; }
+.rows { margin: 0; }
+.rows > div { display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: baseline; padding: 15px 0; border-top: 1px solid var(--line); }
+.rows dt { font: 500 23px/1.2 var(--display); }
+.rows dd { display: flex; flex-wrap: wrap; gap: 3px 20px; margin: 0; color: var(--soft); }
+.rows .you { color: var(--lit); font-weight: 700; }
+.rows strong { width: 100%; color: var(--ink); font: 600 20px/1.2 var(--display); }
+.rows strong::first-letter { text-transform: uppercase; }
+.rows em { font-style: normal; }
+.fine { margin-top: 18px; color: var(--soft); font-size: 15px; }
 
 @media (max-width: 1000px) {
   .unit-in { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 14px; }
@@ -222,17 +232,11 @@ main:focus, h1:focus { outline: none; }
   .tag { width: calc(50vw - 10px); }
   .tag strong { font-size: 17px; }
   .stage { width: calc(100% - 32px); aspect-ratio: 4 / 5; max-height: calc(100dvh - 200px); border-radius: 20px; }
+  #names { display: none; }
+  .rows > div { grid-template-columns: 52px minmax(0, 1fr); }
   .stage:has(img, video) { aspect-ratio: 16 / 9; }
   .player-top { gap: 10px; padding: 10px 14px; }
   .player-top .ticks { gap: 3px; }
   .switch button { padding: 0 10px; font-size: 15px; }
-  .arena .field { height: 128px; margin-top: 26px; }
-  .bars { gap: 1.500px; }
-  .flyer { width: 50px; }
-  .tiers { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .tier ul { display: flex; flex-wrap: wrap; gap: 0 14px; }
-  .tier .you { margin-left: 0; }
-  .under { flex-wrap: wrap; }
-  .fuse { flex-basis: 50%; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
