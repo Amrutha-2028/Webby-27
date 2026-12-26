@@ -4,6 +4,7 @@ function renderLecture(root, lesson) {
   const total = lesson.slides.length, game = STOPS.find(s => s.kind === "game" && s.lesson === lesson);
   let at = 0, mode = "slides";
   root.innerHTML = `<div class="player u${lesson.unit + 1}">
+    ${landArt(lesson.number)}
     <div class="player-top">
       <a class="icon" href="#plan" aria-label="Close lecture">${ICON.close}</a>
       <div class="ticks" aria-hidden="true">${lesson.slides.map(() => "<i></i>").join("")}</div>
@@ -36,7 +37,8 @@ function renderLecture(root, lesson) {
     const first = !Progress.done({ kind: "lecture", lesson });
     Progress.finishLecture(lesson.number); drawBar();
     root.innerHTML = `<div class="result u${lesson.unit + 1}">
-      <span class="lamp">${ICON.lecture}</span>
+      ${landArt(lesson.number)}
+      <span class="cheer">${dotArt("wow")}</span>
       <h1 tabindex="-1">Lesson ${lesson.number} lecture is lit</h1>
       <p>${first ? `You earned ${LECTURE_POINTS} points. ` : ""}Next, see how much of it you can pull from memory.</p>
       <div class="row"><a class="btn" href="#${game.id}">Play Long Shot</a><a class="btn quiet" href="#plan">Back to the plan</a></div></div>`;

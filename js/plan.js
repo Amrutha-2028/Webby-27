@@ -1,13 +1,16 @@
-/* The lesson plan: five colour fields, each with four stops on a wire. */
+/* The lesson plan: five valleys, each with four stops on a trail of light. */
 
-const ROW = 148, TOP = 116, SIDE = 92; // spacing of the path in pixels
+const ROW = 148, TOP = 148, SIDE = 92; // spacing of the path in pixels
 
-function wire(count, isLit, first) {
+// The trail inside one unit. It also comes in over the last ridge and leaves behind the next one.
+function wire(count, isLit, first, last) {
   const x = i => 280 + (i % 2 ? SIDE : -SIDE), y = i => TOP + i * ROW;
   const curve = i => `M${x(i)} ${y(i)}C${x(i)} ${y(i) + ROW * .62} ${x(i + 1)} ${y(i + 1) - ROW * .62} ${x(i + 1)} ${y(i + 1)}`;
-  let out = "";
-  for (let i = 0; i < count - 1; i++) out += `<path d="${curve(i)}" class="${isLit(i) ? "lit" : ""}"/>`;
-  return `<svg class="wire" viewBox="0 0 560 ${TOP + ROW * count - 40}" aria-hidden="true">${out}</svg>`;
+  const part = (d, lit) => (lit ? `<path d="${d}" class="haze"/>` : "") + `<path d="${d}" class="${lit ? "lit" : ""}"/>`;
+  let out = first ? "" : part(`M${x(0)} 0V${y(0)}`, isLit(-1));
+  for (let i = 0; i < count; i++) if (i < count - 1 || !last) out += part(curve(i), isLit(i));
+  if (!last) out += part(`M${x(count)} ${y(count)}V${y(count - 1) + 84 + 151}`, isLit(count - 1));
+  return `<svg class="wire" viewBox="0 0 560 ${TOP + ROW * count}" aria-hidden="true">${out}</svg>`;
 }
 
 function renderPlan(root) {
@@ -16,6 +19,7 @@ function renderPlan(root) {
     const stops = STOPS.filter(s => s.lesson.unit === u);
     const lit = stops.filter(s => Progress.done(s)).length;
     return `<section class="unit u${u + 1}" aria-labelledby="unit-${u + 1}">
+      ${landArt(u + 1)}
       <div class="unit-in">
         <div class="about">
           <p class="unit-no">Unit ${u + 1}</p>
@@ -23,8 +27,8 @@ function renderPlan(root) {
           <p class="blurb">${unit.blurb}</p>
           <p class="meter"><span class="pips">${stops.map(s => `<i class="${Progress.done(s) ? "on" : ""}"></i>`).join("")}</span>${lit} of ${stops.length} lit</p>
         </div>
-        <ol class="path" style="height:${TOP + ROW * (stops.length - 1) + 92}px">
-          ${wire(stops.length, i => Progress.done(stops[i]))}
+        <ol class="path" style="height:${TOP + ROW * (stops.length - 1) + 84}px">
+          ${wire(stops.length, i => { const s = STOPS[stops[0].index + i]; return !!s && Progress.done(s); }, u === 0, u === UNITS.length - 1)}
           ${stops.map((s, i) => stopHTML(s, i, now)).join("")}
         </ol>
       </div>

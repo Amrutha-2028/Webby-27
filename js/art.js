@@ -14,6 +14,22 @@ const ICON = {
   star: svgIcon('<path d="m12 3 2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z" fill="currentColor"/>')
 };
 
+// Ridges and stars behind a unit. Different for each seed, the same on every visit.
+function landArt(seed) {
+  const chance = n => { const v = Math.sin((n + seed * 31) * 127.1) * 43758.5453; return v - Math.floor(v); };
+  const ridge = (base, tall, turns, shift) => {
+    let d = "M0 230";
+    for (let x = 0; x <= 1440; x += 12) {
+      const t = x / 1440 * turns + shift + seed * 1.900;
+      d += `L${x} ${(base - tall * (Math.sin(t * 2.200) * .6 + Math.sin(t * 5.100) * .28 + Math.sin(t * 13) * .07)).toFixed(1)}`;
+    }
+    return d + "L1440 230Z";
+  };
+  const stars = [...Array(70)].map((_, i) => `<circle cx="${(chance(i) * 1440).toFixed(0)}" cy="${(chance(i + 200) ** 1.500 * 400).toFixed(0)}" r="${(.6 + chance(i + 400) * .8).toFixed(1)}" opacity="${(.15 + chance(i + 600) * .5).toFixed(2)}"/>`).join("");
+  return `<svg class="stars" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${stars}</svg>
+    <svg class="land" viewBox="0 0 1440 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="${ridge(62, 34, 3, 0)}" opacity=".3"/><path d="${ridge(105, 32, 4, 2)}" opacity=".45"/><path d="${ridge(150, 28, 5, 4)}" opacity=".65"/><path class="near" d="${ridge(198, 24, 4, 6)}"/></svg>`;
+}
+
 // mood: "happy" | "wow" | "sleepy"
 function dotArt(mood = "happy") {
   const eyes = {

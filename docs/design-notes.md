@@ -7,7 +7,7 @@
 | [Duolingo: the learning path](https://blog.duolingo.com/new-duolingo-home-screen-design/) | One guided path, small units | One path, one "you are here" stop |
 | [Duolingo: core tabs redesign](https://blog.duolingo.com/core-tabs-redesign/) | Few text styles, consistent headers, space instead of boxes | Two fonts, matching unit headers, no boxes around content |
 | [Tim Gabe on YouTube: 500+ gamified apps](https://www.youtube.com/watch?v=LXX_qOA5D8E) | People like to finish what they started. Reward skill, not just showing up. Too many game features backfires | Unlit wires and "2 of 4 lit"; game points depend on the answer; no streaks |
-| [@apbuiltit on Instagram](https://www.instagram.com/reel/Dg0tyH9TI6_) | Drop emojis, pill badges and gradient buttons; commit to one look; use the accent rarely | Flat colour, and yellow only means "lit" |
+| [@apbuiltit on Instagram](https://www.instagram.com/reel/Dg0tyH9TI6_) | Drop emojis, pill badges and gradient buttons; commit to one look; use the accent rarely | One mountain world across every page, and yellow only means "lit" |
 | [@charles.unemployed on Instagram](https://www.instagram.com/reel/DfxOhZmyLXz) | Icon weight should match text weight; use lighter surfaces for depth in dark mode | Bold icons; lighter panels in dark mode |
 | [@gaku on X](https://x.com/gaku/status/2135724759036141837) | Write the design rules down first | The rules below |
 | [r/UI_Design](https://www.reddit.com/r/UI_Design/comments/1xifkp9/what_is_it_about_aidesigned_interfaces_that_makes/) | AI-made pages feel busy and wordy | Short text, one job per screen |
@@ -15,10 +15,11 @@
 
 ## Rules
 
-- Units move from blue to purple. Yellow is only for finished things and points of light.
+- Every page sits in the same mountains: dawn mist in light mode, dusk in dark mode. Units move from blue to purple. Yellow is only for finished things.
+- Dot stands at the student's current stop, on the game's summit, and on the finish screen.
 - Round stop = lecture. Square stop = game.
 - Titles use Gabarito. Everything else uses Atkinson Hyperlegible Next, made for easy reading.
-- Long Shot is its own place: a ridge at dusk, the same in light and dark mode. The slope is shaped like the odds a language model gives its next word: a few likely choices, then a long tail. Each answer is a light thrown along it, like a long-exposure photo. No mascot, boxes or chunky buttons there.
+- Long Shot is its own place: a ridge at dusk, the same in light and dark mode. The slope is shaped like the odds a language model gives its next word: a few likely choices, then a long tail. Each answer is a light thrown along it, like a long-exposure photo. Dot throws them from the summit.
 
 ## Credits
 
