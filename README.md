@@ -36,3 +36,7 @@ A finished lecture is worth 20 points. A game is worth its best score divided by
 Real slides and videos, the per-lesson activity and quiz, badges and the leaderboard.
 
 See `docs/design-notes.md` for the research and sources.
+
+## Two versions
+
+Open `index.html` for version 1 and `v2/index.html` for version 2 (the mountain goat). They share nothing, so if you edit `data/`, edit it in both until the team picks one.
