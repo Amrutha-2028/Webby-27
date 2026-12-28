@@ -40,3 +40,20 @@ What we read, and what it changed:
 - r/gamification: [a player who would rather collect discoveries than XP](https://www.reddit.com/r/gamification/comments/1yirlvg/how_can_i_make_learning_about_real_life_as/). This is where Finds came from.
 
 The goat, the ledge and the constellation are original drawings, written as code with AI help.
+
+## Version 3 (the `v3` folder)
+
+The plan, game, text and answers are the same as version 2. The look follows six techniques from an Instagram reel by @zeeuiux and @designwithbr (December 2026). We used the techniques, not their artwork.
+
+| Technique | In our page |
+| --- | --- |
+| Color blocking | Each unit is one flat color, blue to magenta. The mountains are cut from the next unit's color |
+| Oversized type | A giant word fills each screen. In unit 4, "REAL" is wiped over by "FAKE" as you scroll |
+| Depth layering | The goat stands in front of the site name, between its two halves |
+| 3D render | The goat, its peak and one object per unit are modeled in code (`v3/js/models.js`) |
+| Scroll parallax | Clouds and boulders pass at different speeds |
+| Cinematic lighting | A warm key light, a cool fill and a pink rim light |
+
+Kept from version 2: the mountains, round and square stops, yellow only for finished things, no streaks and no pop-ups. Motion stops for anyone who has reduced motion turned on, and a picture replaces the live 3D where it isn't supported.
+
+Credits: [three.js](https://threejs.org/) r188 (MIT License), and the Anybody font (SIL Open Font License). License files are next to them. AI use: Claude built version 3, including the 3D models, from the team's direction.

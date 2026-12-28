@@ -37,6 +37,14 @@ Real slides and videos, the per-lesson activity and quiz, badges and the leaderb
 
 See `docs/design-notes.md` for the research and sources.
 
-## Two versions
+## Three versions
 
-Open `index.html` for version 1 and `v2/index.html` for version 2 (the mountain goat). They share nothing, so if you edit `data/`, edit it in both until the team picks one.
+| Version | Open | Look |
+| --- | --- | --- |
+| 1 | `index.html` | Dot the mascot |
+| 2 | `v2/index.html` | The mountain goat, drawn flat |
+| 3 | `v3/index.html` | The same goat in 3D, giant words and one bold color per unit |
+
+They share nothing, so if you edit `data/`, edit it in all of them until the team picks one.
+
+In version 3, the giant word behind each unit is in `SCENES` at the top of `v3/js/plan.js`, the unit colors are at the top of `v3/css/style.css`, and every 3D object is in `v3/js/models.js`. After changing a 3D object, run `python3 tools/render-v3.py` to remake the pictures in `v3/img`.

@@ -1,6 +1,6 @@
-// Run with: node tests/check-data.js   Finds mistakes after editing the data files.
+// Run with: node tests/check-data.js (or add a folder: node tests/check-data.js v3)   Finds mistakes after editing the data files.
 const fs = require("fs"), path = require("path");
-const read = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+const read = f => fs.readFileSync(path.join(__dirname, "..", process.argv[2] || "", f), "utf8");
 const { UNITS, ROUNDS, match } = new Function(read("data/curriculum.js") + read("data/longshot.js") + read("js/match.js") + "return {UNITS,ROUNDS,match:matchAnswer}")();
 const problems = [], lessons = UNITS.flatMap(u => u.lessons);
 if (lessons.length !== ROUNDS.length) problems.push("Every lesson needs one Long Shot round");
