@@ -54,6 +54,8 @@ The plan, game, text and answers are the same as version 2. The look follows six
 | Scroll parallax | Clouds and boulders pass at different speeds |
 | Cinematic lighting | A warm key light, a cool fill and a pink rim light |
 
+In Long Shot the goat is a black shadow in the scene. It jumps from the summit for each answer, and the jump gets longer, higher and slower as answers get rarer. Only the longest jumps cross the moon.
+
 Kept from version 2: the mountains, round and square stops, yellow only for finished things, no streaks and no pop-ups. Motion stops for anyone who has reduced motion turned on, and a picture replaces the live 3D where it isn't supported.
 
 Credits: [three.js](https://threejs.org/) r188 (MIT License), and the Anybody font (SIL Open Font License). License files are next to them. AI use: Claude built version 3, including the 3D models, from the team's direction.

@@ -203,7 +203,7 @@ a.stat:hover span { text-decoration: underline; text-underline-offset: 4px; }
 /* Long Shot: always dusk, in light and dark mode. The view is drawn in js/scene.js. */
 .arena { --ink: #f5f2ff; --soft: #c6bfea; --line: #ffffff1f; --ground: #0e0b2b; min-height: 100vh; min-height: 100dvh; background: #0e0b2b; color: var(--ink); }
 .view { position: relative; height: max(600px, 88vh); height: max(600px, 88svh); overflow: hidden; }
-#view { position: absolute; inset: 0; width: 100%; height: 100%; }
+#view, #sky { position: absolute; inset: 0; width: 100%; height: 100%; }
 .arena-top { position: relative; display: flex; align-items: center; gap: 10px; padding: 16px 24px 0 16px; }
 .game-name { margin-right: auto; font: 800 19px/1 var(--display); }
 .score { font: 800 27px/1 var(--display); font-variant-numeric: tabular-nums; }
@@ -232,9 +232,6 @@ a.stat:hover span { text-decoration: underline; text-underline-offset: 4px; }
 .under { display: flex; align-items: center; justify-content: center; gap: 18px; color: var(--soft); }
 #left { min-width: 3ch; font-variant-numeric: tabular-nums; }
 .ends { position: absolute; inset: auto 24px 14px; display: flex; justify-content: space-between; color: #a59dd6; font-size: 15px; }
-.thrower { position: absolute; width: 172px; margin: -160px 0 0 -92px; pointer-events: none; }
-.butt .goat { animation: butt .5s cubic-bezier(.3, 0, .2, 1); transform-origin: 50% 92%; }
-@keyframes butt { 35% { transform: translateX(-16px) rotate(-9deg); } 55% { transform: translateX(13px) rotate(15deg); } 100% { transform: none; } }
 #names:not(:empty) + .ends { visibility: hidden; }
 #names span { position: absolute; font-weight: 600; font-size: 15px; white-space: nowrap; color: #ffe6a6; }
 .below:not(:empty) { max-width: 760px; margin: auto; padding: 32px 20px 72px; }
@@ -281,7 +278,6 @@ a.stat:hover span { text-decoration: underline; text-underline-offset: 4px; }
   .stage { width: calc(100% - 32px); aspect-ratio: 4 / 5; max-height: calc(100dvh - 200px); }
   .stage:has(> img, > video) { aspect-ratio: 16 / 9; }
   #names { display: none; }
-  .thrower { width: 118px; margin: -110px 0 0 -52px; }
   .rows > div { grid-template-columns: 52px minmax(0, 1fr); }
   .player-top { gap: 10px; padding: 10px 14px; }
   .ticks { gap: 3px; }
