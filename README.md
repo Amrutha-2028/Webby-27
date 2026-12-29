@@ -1,6 +1,6 @@
 # AI learning portal: lesson plan and Long Shot
 
-The lesson plan page for our TSA Webmaster 2027 project: 5 units, 10 lessons. Each lesson has a lecture and a round of Long Shot, our rare-answer game.
+The lesson plan page for our TSA Webmaster 2027 project: 5 units, 10 lessons. Each lesson has a lecture, a sorting activity, a quiz and a round of Long Shot, our rare-answer game.
 
 Open `index.html` in a browser. There is nothing to install.
 
@@ -11,7 +11,9 @@ Open `index.html` in a browser. There is nothing to install.
 | Site name, unit and lesson text, slide titles | `data/curriculum.js` |
 | Game prompts, answers and points | `data/longshot.js` |
 | Colours and sizes | top of `css/style.css` |
-| Dot the mascot and the icons | `js/art.js` |
+| Activity cards and quiz questions | `data/practice.js` |
+| The goat | `js/goat.js` |
+| Icons and ridges | `js/art.js` |
 
 After editing a data file, run `node tests/check-data.js` to catch mistakes.
 
@@ -29,14 +31,14 @@ Load `data/curriculum.js` and `js/progress.js`, then use:
 - `Progress.lessonDone(3)`: true when lesson 3's lecture and game are both finished
 - `Progress.best(3)`: best Long Shot score for lesson 3, out of 400
 
-A finished lecture is worth 20 points. A game is worth its best score divided by 10, so up to 40. Progress is saved in the student's browser.
+A finished lecture is worth 20 points, and each right quiz answer 5. A game is worth its best score divided by 10, so up to 40. Progress is saved in the student's browser.
 
 ## Not built yet
 
-Real slides and videos, the per-lesson activity and quiz, badges and the leaderboard.
+Real slides and videos, badges and the leaderboard. The quiz questions and activity cards are examples based on the slide notes, so check them against the final slides.
 
 See `docs/design-notes.md` for the research and sources.
 
-## Two versions
+## Version 1
 
-Open `index.html` for version 1 and `v2/index.html` for version 2 (the mountain goat). They share nothing, so if you edit `data/`, edit it in both until the team picks one.
+The first design is kept in `v1` for reference. It is not used by the site.

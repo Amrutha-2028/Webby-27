@@ -1,7 +1,7 @@
 /* The lecture player. Shows a placeholder until the real slides are added (see data/curriculum.js). */
 
 function renderLecture(root, lesson) {
-  const total = lesson.slides.length, game = STOPS.find(s => s.kind === "game" && s.lesson === lesson);
+  const total = lesson.slides.length;
   let at = 0, mode = "slides";
   root.innerHTML = `<div class="player u${lesson.unit + 1}">
     ${landArt(lesson.number)}
@@ -23,10 +23,10 @@ function renderLecture(root, lesson) {
     $("#stage").innerHTML = mode === "video"
       ? lesson.video ? `<video controls src="${lesson.video}"></video>` : `<div class="blank"><h2>${lesson.title}</h2><p>The lesson video goes here.</p></div>`
       : lesson.slidesReady ? `<img src="${file}" alt="Slide ${at + 1}: ${lesson.slides[at]}">`
-      : `<div class="blank">${at === 0 ? dotArt() : ""}<h2>${lesson.slides[at]}</h2><p>Slide ${at + 1} goes here.</p></div>`;
+      : `<div class="blank">${at === 0 ? goatArt() : ""}<h2>${lesson.slides[at]}</h2><p>Slide ${at + 1} goes here.</p></div>`;
     $("#count").textContent = mode === "video" ? "Video" : `${at + 1} of ${total}`;
     $("#back").disabled = mode === "slides" && at === 0;
-    $("#next").textContent = mode === "video" || at === total - 1 ? "Finish lecture" : "Next";
+    $("#next").textContent = mode === "video" || at === total - 1 ? "On to practice" : "Next";
   }
   function step(by) {
     if (mode === "video") { if (by > 0) finish(); else { mode = "slides"; draw(); } return; }
@@ -36,13 +36,7 @@ function renderLecture(root, lesson) {
   function finish() {
     const first = !Progress.done({ kind: "lecture", lesson });
     Progress.finishLecture(lesson.number); drawBar();
-    root.innerHTML = `<div class="result u${lesson.unit + 1}">
-      ${landArt(lesson.number)}
-      <span class="cheer">${dotArt("wow")}</span>
-      <h1 tabindex="-1">Lesson ${lesson.number} lecture is lit</h1>
-      <p>${first ? `You earned ${LECTURE_POINTS} points. ` : ""}Next, see how much of it you can pull from memory.</p>
-      <div class="row"><a class="btn" href="#${game.id}">Play Long Shot</a><a class="btn quiet" href="#plan">Back to the plan</a></div></div>`;
-    root.querySelector("h1").focus();
+    renderPractice(root, lesson, first ? LECTURE_POINTS : 0);
   }
   $("#back").addEventListener("click", () => step(-1));
   $("#next").addEventListener("click", () => step(1));

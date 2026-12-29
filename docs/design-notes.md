@@ -28,9 +28,9 @@
 - Curriculum and slide titles: our team document.
 - AI use: Claude Code helped research, write the code and draft the Long Shot prompts. The team still needs to review the answers.
 
-## Version 2 (the `v2` folder)
+## Version 2 (the current site)
 
-Version 1 stays at the top of the repo so the team can compare. Version 2 has its own copy of every file.
+The team picked version 2. Version 1 is kept in the `v1` folder.
 
 What we read, and what it changed:
 

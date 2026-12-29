@@ -5,7 +5,7 @@ const SECONDS = 30;
 
 function renderGame(root, lesson) {
   const round = ROUNDS[lesson.number - 1], shots = [];
-  let added = 0, timed = true, clock = 0, left = SECONDS, live = null;
+  let timed = true, clock = 0, left = SECONDS, live = null;
   root.innerHTML = `<div class="arena">
     <div class="view">
       <canvas id="view" aria-hidden="true"></canvas>
@@ -23,10 +23,10 @@ function renderGame(root, lesson) {
   const stopClock = () => clearInterval(clock);
   onLeave(() => { stopClock(); scene.stop(); });
 
-  // The goat stands on the summit and headbutts each light across the valley.
-  function goat(mood = "idle") {
+  // Dot stands on the summit and throws each light.
+  function dot(mood = "happy") {
     const [x, y] = scene.point(.1), t = $("#thrower");
-    t.style.left = `${x}px`; t.style.top = `${y}px`; t.innerHTML = goatArt(mood); t.dataset.mood = mood;
+    t.style.left = `${x}px`; t.style.top = `${y}px`; t.innerHTML = dotArt(mood); t.dataset.mood = mood;
   }
 
   function show(html, under = "") {
@@ -43,7 +43,7 @@ function renderGame(root, lesson) {
   }
 
   function prompt() {
-    live = round[shots.length]; left = SECONDS; goat();
+    live = round[shots.length]; left = SECONDS; dot();
     scene.dim();
     show(`<p class="step">${shots.length + 1} of ${round.length}</p>
       <h1 tabindex="-1" id="q">${live.ask}</h1>
@@ -74,24 +74,19 @@ function renderGame(root, lesson) {
 
   function land(hit) {
     stopClock();
-    const score = hit ? TIERS[hit.tier] : 0, n = shots.length, fresh = hit && Progress.find(lesson.number, n, hit.name);
-    if (fresh) added++;
+    const score = hit ? TIERS[hit.tier] : 0, n = shots.length;
     shots.push({ ask: live.ask, name: hit && hit.name, score, x: .16 + score / 100 * .72 + (n % 4) * .018 });
     const said = !hit ? "" : ["Most people say that one.", "A solid pick.", "Not many people say that.", "Rare answer.", "That’s a long shot."][hit.tier];
     show(`<h1 tabindex="-1" class="${hit ? "said" : ""}">${hit ? hit.name : "No answer this time"}</h1>
-      <p>${hit ? `${said} ${score} points${fresh ? ", and a new find" : ""}.` : "Scroll down for answers that would have scored."}</p>
+      <p>${hit ? `${said} ${score} points.` : "Scroll down for answers that would have scored."}</p>
       <button type="button" class="btn" id="on">${n + 1 < round.length ? "Next prompt" : "See your round"}</button>`,
       `<h2>${live.ask}</h2><dl class="rows">${live.a.map((group, t) => `<div><dt>${TIERS[t]}</dt><dd>${group.map(e => e.split("|")[0]).map(w => `<span class="${hit && hit.name === w ? "you" : ""}">${w}</span>`).join("")}</dd></div>`).reverse().join("")}</dl>
       <p class="fine">Points are our estimate of how common each answer is, not player data.</p>`);
     $("#on").addEventListener("click", () => shots.length < round.length ? prompt() : finish());
-    goat(hit ? "idle" : "nap");
+    dot(hit ? "happy" : "sleepy");
     if (!hit) return;
-    const go = () => ask.isConnected && scene.launch(shots[n].x, () => { $("#score").textContent = total(); goat(hit.tier > 2 ? "wow" : "idle"); });
-    if (calm()) return go();
-    const thrower = $("#thrower");
-    thrower.classList.add("butt");
-    setTimeout(() => thrower.classList.remove("butt"), 520);
-    setTimeout(go, 250);
+    if (!calm()) $("#thrower").animate([{ transform: "none" }, { transform: "translateY(-9px)" }, { transform: "none" }], 320);
+    scene.launch(shots[n].x, () => { $("#score").textContent = total(); if (hit.tier > 2) dot("wow"); });
   }
 
   function finish() {
@@ -99,11 +94,11 @@ function renderGame(root, lesson) {
     Progress.finishGame(lesson.number, score); drawBar();
     $("#score").textContent = score;
     show(`<h1 tabindex="-1">${score} <small>out of ${round.length * 100}</small></h1>
-      <p>${old === undefined ? `Lesson ${lesson.number} is lit. You earned ${gamePoints(score)} points.` : score > old ? `That beats your best of ${old}.` : `Your best is still ${old}.`}${added ? ` <a href="#finds">${added} new ${added === 1 ? "find" : "finds"}</a>.` : ""}</p>
+      <p>${old === undefined ? `Lesson ${lesson.number} is lit. You earned ${gamePoints(score)} points.` : score > old ? `That beats your best of ${old}.` : `Your best is still ${old}.`}</p>
       <div class="row">${next && Progress.open(next) ? `<a class="btn" href="#${next.id}">Go to lesson ${next.lesson.number}</a>` : `<a class="btn" href="#plan">Back to the plan</a>`}<button type="button" class="btn quiet" id="again">Play again</button></div>`,
       `<h2>Your round</h2><dl class="rows">${shots.map(s => `<div><dt>${s.score}</dt><dd><strong>${s.name || "Skipped"}</strong><em>${s.ask}</em></dd></div>`).join("")}</dl>`);
-    $("#again").addEventListener("click", () => { shots.length = added = 0; scene.clear(); $("#score").textContent = 0; prompt(); });
-    scene.showAll(); labels(); goat(score >= 240 ? "glad" : "idle");
+    $("#again").addEventListener("click", () => { shots.length = 0; scene.clear(); $("#score").textContent = 0; prompt(); });
+    scene.showAll(); labels(); dot(score >= 240 ? "wow" : "happy");
   }
 
   // Name each light on the final picture, stacking names that would overlap.
@@ -115,7 +110,7 @@ function renderGame(root, lesson) {
       return `<span style="right:${wide - x - 14}px;top:${y + 16 + rise}px">${s.name}</span>`;
     }).join("");
   }
-  onLeave(on(window, "resize", () => { goat($("#thrower").dataset.mood); if ($("#names").innerHTML) labels(); }));
-  goat();
+  onLeave(on(window, "resize", () => { dot($("#thrower").dataset.mood); if ($("#names").innerHTML) labels(); }));
+  dot();
   intro();
 }

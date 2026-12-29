@@ -13,6 +13,7 @@ function drawBar() {
   const lit = LESSONS.filter(l => Progress.lessonDone(l.number)).length;
   document.getElementById("brand").textContent = SITE.name;
   document.getElementById("lit").innerHTML = `${ICON.bulb}<b>${lit}</b><span class="long">of ${LESSONS.length} lessons lit</span><span class="short">/${LESSONS.length}</span>`;
+  document.getElementById("finds").innerHTML = `${ICON.finds}<b>${Progress.findCount()}</b><span class="long">finds</span>`;
   document.getElementById("points").innerHTML = `${ICON.star}<b>${Progress.points()}</b><span class="long">points</span>`;
 }
 
@@ -37,15 +38,18 @@ function route(move = true) {
   document.body.classList.toggle("focus", !!allowed);
   document.title = allowed ? `${stop.kind === "lecture" ? "Lecture" : "Long Shot"}: ${stop.lesson.title}` : "Lesson plan";
   drawBar();
-  if (allowed) {
+  const finds = location.hash === "#finds";
+  if (finds) { document.title = "Finds"; renderFinds(main); scrollTo(0, 0); }
+  else if (allowed) {
     (stop.kind === "lecture" ? renderLecture : renderGame)(main, stop.lesson);
     scrollTo(0, 0);
   } else {
     renderPlan(main);
     const here = main.querySelector(".stop.now");
-    if (move) here && Progress.current().index > 0 ? here.scrollIntoView({ block: "center" }) : scrollTo(0, 0);
+    if (move) here && Progress.justDone ? here.scrollIntoView({ block: "center" }) : scrollTo(0, 0);
+    Progress.justDone = null;
   }
-  if (started && move) (allowed ? main.querySelector("h1") : main).focus({ preventScroll: true });
+  if (started && move) (allowed || finds ? main.querySelector("h1") : main).focus({ preventScroll: true });
   started = true;
 }
 addEventListener("hashchange", () => { if (location.hash !== "#main") route(); });

@@ -15,7 +15,7 @@ function wire(count, isLit, first, last) {
 
 function renderPlan(root) {
   const now = Progress.current();
-  root.innerHTML = startHTML(now) + UNITS.map((unit, u) => {
+  root.innerHTML = `<h1 class="sr">Lesson plan</h1>` + UNITS.map((unit, u) => {
     const stops = STOPS.filter(s => s.lesson.unit === u);
     const lit = stops.filter(s => Progress.done(s)).length;
     return `<section class="unit u${u + 1}" aria-labelledby="unit-${u + 1}">
@@ -39,7 +39,6 @@ function renderPlan(root) {
       <button type="button" class="plain" id="reset">Start over</button>
     </footer>`;
 
-  walkOn(root, now);
   root.querySelectorAll(".node").forEach(b => b.addEventListener("click", () => toggleCard(root, b)));
   root.querySelector("#open-all").addEventListener("click", () => {
     Progress.data.openAll = !Progress.data.openAll; Progress.save(); const y = scrollY; route(false); scrollTo(0, y);
@@ -51,36 +50,6 @@ function renderPlan(root) {
   });
 }
 
-// The top of the page: the goat, and the one thing to do next.
-function startHTML(now) {
-  const lit = LESSONS.map(l => Progress.lessonDone(l.number)), count = lit.filter(Boolean).length, l = now && now.lesson;
-  const words = !now ? ["All ten lessons", "You made it to the top", "Every star is lit. Go back for the answers you haven’t found yet.", "#finds", "See your finds"]
-    : now.kind === "lecture" ? [`Lesson ${l.number}`, l.title, l.learn, `#${now.id}`, "Start the lecture"]
-    : [`Lesson ${l.number}`, "Now play Long Shot", `4 prompts on ${l.title}. The answers fewer people think of go farther.`, `#${now.id}`, "Play"];
-  return `<section class="start u${(l ? l.unit : 4) + 1}">
-    ${landArt(9)}
-    <div class="start-in">
-      <div class="next"><p>${words[0]}</p><h1>${words[1]}</h1><p>${words[2]}</p><a class="btn" href="${words[3]}">${words[4]}</a></div>
-      <figure class="lights">${starsArt(lit)}<figcaption>${count === 0 ? "Each lesson lights a star" : `${count} of 10 stars lit`}</figcaption></figure>
-      <div class="peak">${cragArt}<span class="hero-goat">${goatArt(now ? "idle" : "glad")}</span></div>
-    </div>
-  </section>`;
-}
-
-// After a stop is finished, the goat hops along to the next one.
-function walkOn(root, now) {
-  const from = Progress.justDone, goat = root.querySelector(".perch");
-  if (!from || !goat || calm() || from.index !== now.index - 1) return;
-  const a = root.querySelector(`[data-stop="${from.index}"]`).getBoundingClientRect(), b = root.querySelector(`[data-stop="${now.index}"]`).getBoundingClientRect();
-  const dx = a.x - b.x, dy = a.y - b.y, hops = 4, frames = [];
-  for (let i = 0; i <= hops * 6; i++) {
-    const t = i / (hops * 6), hop = Math.abs(Math.sin(t * hops * Math.PI));
-    frames.push({ transform: `translate(${dx * (1 - t)}px, ${dy * (1 - t) - hop * 26}px) scaleX(${dx > 0 ? -1 : 1}) rotate(${(hop - .5) * -7}deg)` });
-  }
-  frames.push({ transform: "none" });
-  goat.animate(frames, { duration: 1500, delay: 350, fill: "backwards", easing: "linear" });
-}
-
 function stopHTML(s, i, now) {
   const done = Progress.done(s), open = Progress.open(s), l = s.lesson;
   const state = done ? "done" : open ? "open" : "locked";
@@ -88,7 +57,7 @@ function stopHTML(s, i, now) {
   const title = s.kind === "lecture" ? l.title : "Long Shot";
   const note = s.kind === "lecture" ? `Lesson ${l.number} lecture` : best !== undefined ? `Best score ${best} of 400` : `Lesson ${l.number} game`;
   return `<li class="stop ${i % 2 ? "right" : "left"} ${s === now ? "now" : ""}" style="top:${TOP + i * ROW}px">
-    ${s === now ? `<span class="perch">${goatArt()}</span>` : ""}
+    ${s === now ? `<span class="perch">${dotArt()}</span>` : ""}
     <button type="button" class="node ${s.kind} ${state}" data-stop="${s.index}" aria-expanded="false"
       aria-label="${title}, ${note}, ${state === "done" ? "finished" : state === "open" ? "ready to start" : "locked"}">${open ? ICON[s.kind] : ICON.lock}</button>
     <p class="tag" aria-hidden="true"><strong>${title}</strong><span>${note}</span></p>
