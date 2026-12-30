@@ -322,3 +322,13 @@ a.stat:hover span { text-decoration: underline; text-underline-offset: 4px; }
 }
 @media (max-width: 360px) { #lit { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+/* Badges */
+.badge { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--soft); }
+.badge svg { flex: none; width: 24px; }
+.badge.got { color: var(--ink); font-weight: 700; }
+.badge-pop { width: min(360px, calc(100vw - 40px)); padding: 30px; border: 0; border-radius: 22px; background: var(--panel); color: var(--ink); text-align: center; box-shadow: 0 0 0 1px var(--line), 0 18px 44px #0e0b2b3d; }
+.badge-pop::backdrop { background: #0e0b2bb3; }
+.badge-pop > svg { width: 84px; padding: 16px; border-radius: 50%; background: var(--lit); color: var(--on-lit); }
+.badge-pop h2 { margin: 4px 0 10px; font-size: 30px; }
+.badge-pop form { margin-top: 20px; }
+@media (max-width: 1000px) { .about .badge { grid-column: 1 / -1; margin-top: 6px; font-size: 15px; } }
