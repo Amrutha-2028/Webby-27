@@ -10,6 +10,7 @@ const SITE = { name: "MindWire" }; // working title from the team's name list
 const UNITS = [
   {
     title: "AI Basics & Pattern Learning",
+    badge: "Pattern Spotter",
     blurb: "Find out what AI is really doing when it makes a guess, and how it learned to make it.",
     lessons: [
       {
@@ -28,6 +29,7 @@ const UNITS = [
   },
   {
     title: "Data, Feeds & Everyday Influence",
+    badge: "Data Detective",
     blurb: "Look at where the data comes from, who it leaves out, and how your feed uses yours.",
     lessons: [
       {
@@ -46,6 +48,7 @@ const UNITS = [
   },
   {
     title: "Prompting, Text & Creative Media",
+    badge: "Prompt Builder",
     blurb: "Ask for what you need, check what comes back, and give credit for what you make.",
     lessons: [
       {
@@ -64,6 +67,7 @@ const UNITS = [
   },
   {
     title: "Privacy, Trust & Real-World Risks",
+    badge: "Firewall Builder",
     blurb: "Keep your details to yourself and question the clip, the claim and the compliment.",
     lessons: [
       {
@@ -82,6 +86,7 @@ const UNITS = [
   },
   {
     title: "Smart Study Habits & Mini-Projects",
+    badge: "Locked In", //I know it's a cringey name, but it's all I could think of.
     blurb: "Use AI to learn more instead of skipping the learning, then build something small.",
     lessons: [
       {
