@@ -15,6 +15,7 @@ function drawBar() {
   document.getElementById("lit").innerHTML = `${ICON.bulb}<b>${lit}</b><span class="long">of ${LESSONS.length} lessons lit</span><span class="short">/${LESSONS.length}</span>`;
   document.getElementById("finds").innerHTML = `${ICON.finds}<b>${Progress.findCount()}</b><span class="long">finds</span>`;
   document.getElementById("points").innerHTML = `${ICON.star}<b>${Progress.points()}</b><span class="long">points</span>`;
+  checkBadges();
 }
 
 const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
