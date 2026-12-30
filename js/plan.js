@@ -25,7 +25,8 @@ function renderPlan(root) {
           <p class="unit-no">Unit ${u + 1}</p>
           <h2 id="unit-${u + 1}">${unit.title}</h2>
           <p class="blurb">${unit.blurb}</p>
-          <p class="badge ${Progress.unitDone(u) ? "got" : ""}">${ICON.badge}${unit.badge}${Progress.unitDone(u) ? "" : " (locked)"}</p>${stops.map(s => `<i class="${Progress.done(s) ? "on" : ""}"></i>`).join("")}</span>${lit} of ${stops.length} lit</p>
+          <p class="meter"><span class="pips">${stops.map(s => `<i class="${Progress.done(s) ? "on" : ""}"></i>`).join("")}</span>${lit} of ${stops.length} lit</p>
+          <p class="badge ${Progress.unitDone(u) ? "got" : ""}">${ICON.badge}${unit.badge}${Progress.unitDone(u) ? "" : " (locked)"}</p>
         </div>
         <ol class="path" style="height:${TOP + ROW * (stops.length - 1) + 84}px">
           ${wire(stops.length, i => { const s = STOPS[stops[0].index + i]; return !!s && Progress.done(s); }, u === 0, u === UNITS.length - 1)}
