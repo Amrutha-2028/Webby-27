@@ -7,9 +7,12 @@ if (lessons.length !== ROUNDS.length) problems.push("Every lesson needs one Long
 if (lessons.length !== PRACTICE.length) problems.push("Every lesson needs an activity and a quiz");
 PRACTICE.forEach((p, i) => {
   const at = `Practice, lesson ${i + 1}`;
-  if (p.piles.length !== 2 || p.sort.length !== 6 || p.quiz.length !== 4) problems.push(`${at}: needs 2 piles, 6 cards and 4 questions`);
+  if (p.piles.length !== 2 || p.sort.length !== 6 || p.quiz.length !== 5) problems.push(`${at}: needs 2 piles, 6 cards and 5 questions`);
   p.sort.forEach(c => (c.length === 3 && (c[1] === 0 || c[1] === 1)) || problems.push(`${at}: check the card "${c[0]}"`));
-  p.quiz.forEach(q => (q.length === 5 && new Set(q.slice(1, 4)).size === 3) || problems.push(`${at}: check the question "${q[0]}"`));
+  p.quiz.forEach(q => {
+    const ok = q.all ? q.all.some(a => a[1]) && q.all.some(a => !a[1]) : q.spot ? q.bad >= 0 && q.bad < q.spot.length : q.wrong && new Set([q.right, ...q.wrong]).size === 3;
+    if (!q.q || !q.why || !ok) problems.push(`${at}: check the question "${q.q}"`);
+  });
 });
 lessons.forEach(l => l.slides.length === 10 || problems.push(`${l.title}: ${l.slides.length} slides, expected 10`));
 ROUNDS.flat().forEach(p => {

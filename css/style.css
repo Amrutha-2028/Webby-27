@@ -213,23 +213,42 @@ a.stat:hover span { text-decoration: underline; text-underline-offset: 4px; }
 .cheer .goat { position: relative; }
 
 /* Practice after the slides */
-.practice { padding-bottom: 190px; }
-.drill { width: min(100% - 40px, 720px); margin: clamp(18px, 7svh, 76px) auto 0; text-align: center; }
-.drill > p { color: var(--soft); font-size: 18px; }
-.drill h1 { margin: 12px 0 28px; font-size: clamp(26px, 4vw, 40px); }
-.drill .card-word { font-size: clamp(30px, 5.500vw, 56px); }
-.choices { display: grid; gap: 12px; }
-.choices.sort { grid-template-columns: 1fr 1fr; }
-.choice { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 12px 20px; border: 0; border-radius: 18px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); font: 600 19px/1.25 var(--display); }
-.choices.quiz .choice { justify-content: space-between; text-align: left; }
-.choice:hover:enabled { box-shadow: 0 0 0 3px var(--dim); }
+.range { flex: 1; height: 38px; overflow: visible; }
+.range path { fill: var(--ink); opacity: .16; transition: opacity .3s, fill .3s; }
+.range .shade { opacity: .1; }
+.range .here path { opacity: .9; }
+.range .missed path { opacity: .36; }
+.range .lit path { fill: var(--lit); opacity: 1; }
+.range .lit .shade { fill: var(--trail); }
+.range .lit { filter: drop-shadow(0 0 5px var(--glow)); }
+.practice { padding-bottom: 56px; }
+.drill { width: min(100% - 40px, 700px); margin: clamp(14px, 5svh, 48px) auto 0; }
+.drill > p { color: var(--soft); }
+.drill h1 { margin: 6px 0 20px; font-size: clamp(23px, 2.600vw, 30px); line-height: 1.2; text-wrap: pretty; }
+.drill.sort h1 { font-size: clamp(28px, 4vw, 42px); }
+.choices { display: grid; gap: 8px; }
+.sort .choices { grid-template-columns: 1fr 1fr; }
+.choice { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 16px; border: 1px solid var(--dim); border-radius: 4px; background: var(--panel); text-align: left; font: 500 18px/1.3 var(--body); }
+.choice:hover:enabled { border-color: var(--ink); }
+.choice[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.choice[aria-pressed]::before { content: ""; flex: none; width: 16px; height: 16px; border: 1.500px solid var(--ink); border-radius: 2px; }
+.choice[aria-pressed="true"]::before { background: linear-gradient(var(--ink) 0 0) center / 8px 8px no-repeat; }
+.choice[aria-pressed] { justify-content: flex-start; }
+.choice[aria-pressed] > :last-child { margin-left: auto; }
+.spot .choices { gap: 0; border-left: 3px solid var(--ink); }
+.spot .choice { border-width: 0 0 1px; border-color: var(--line); border-radius: 0; }
+.spot .choice:hover:enabled { text-decoration: underline; text-underline-offset: 4px; }
 .choice:disabled { cursor: default; color: var(--soft); }
-.choice.right { background: var(--lit); color: var(--on-lit); box-shadow: 0 0 0 1px var(--trail); }
-.choice.wrong { box-shadow: inset 0 0 0 2px var(--soft); }
-.choice svg { flex: none; width: 23px; }
-.why { min-height: 116px; margin-top: 22px; }
-.why p { margin-bottom: 14px; font-size: 18px; }
-.player .drill-goat { position: absolute; bottom: 22px; left: 50%; width: 150px; margin-left: -75px; }
+.choice.right { background: var(--lit); border-color: var(--trail); color: var(--on-lit); }
+.choice.right::before { border-color: currentColor; }
+.choice.right[aria-pressed="true"]::before { background-image: linear-gradient(currentColor 0 0); }
+.choice.wrong { border-color: var(--soft); text-decoration: line-through; }
+.choice small { font-size: 14px; white-space: nowrap; }
+.choice svg { flex: none; width: 21px; }
+.why { min-height: 116px; margin-top: 16px; }
+.why p { margin-bottom: 14px; }
+.player .drill-goat { position: absolute; right: max(20px, calc(50vw - 600px)); bottom: 18px; width: 150px; pointer-events: none; }
+.drill-goat i { position: absolute; left: 50%; top: -6px; width: 3px; margin-left: -1.500px; background: var(--trail); }
 
 /* Long Shot: always dusk, in light and dark mode. The view is drawn in js/scene.js. */
 .arena { --ink: #f5f2ff; --soft: #c6bfea; --line: #ffffff1f; --ground: #0e0b2b; min-height: 100vh; min-height: 100dvh; background: #0e0b2b; color: var(--ink); }
@@ -276,6 +295,7 @@ a.stat:hover span { text-decoration: underline; text-underline-offset: 4px; }
 .rows em { font-style: normal; }
 .fine { margin-top: 18px; color: var(--soft); font-size: 15px; }
 
+@media (max-width: 1080px) { .practice { padding-bottom: 170px; } }
 @media (max-width: 1000px) {
   .start-in { display: block; height: auto; min-height: calc(100svh - 58px); padding-bottom: 505px; }
   .next { padding: 34px 0 0; max-width: 560px; margin: auto; }
@@ -301,8 +321,8 @@ a.stat:hover span { text-decoration: underline; text-underline-offset: 4px; }
   .short { display: inline; margin-left: -6px; }
   .tag { width: calc(50vw - 2px); }
   .tag strong { font-size: 17px; }
-  .practice { padding-bottom: 150px; }
-  .player .drill-goat { width: 118px; margin-left: -59px; }
+  .player .drill-goat { right: 14px; bottom: 12px; width: 104px; }
+  .range { height: 32px; }
   .stage { width: calc(100% - 32px); aspect-ratio: 4 / 5; max-height: calc(100dvh - 200px); }
   .stage:has(img, video) { aspect-ratio: 16 / 9; }
   #names { display: none; }

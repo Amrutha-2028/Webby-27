@@ -40,3 +40,8 @@ What we read, and what it changed:
 - r/gamification: [a player who would rather collect discoveries than XP](https://www.reddit.com/r/gamification/comments/1yirlvg/how_can_i_make_learning_about_real_life_as/). This is where Finds came from.
 
 The goats and the ledge are original drawings, written as code with AI help.
+
+## Practice page
+
+- Learners on r/duolingo keep complaining that the lesson bar [is misleading](https://www.reddit.com/r/duolingo/comments/1tgd4m5/when_did_the_progress_bar_become_so_misleading/) and [should be linear](https://www.reddit.com/r/duolingo/comments/1x0r44h/why_cant_the_progress_bar_just_show_actual_linear/). Ours is a mountain range with one equal peak per question. A right answer lights its peak and a miss stays dark.
+- Quiz questions follow [this guide to multiple choice](https://thelearningcurve.net/guides/writing-multiple-choice-questions): a small situation, two wrong answers people really believe, and an explanation every time.

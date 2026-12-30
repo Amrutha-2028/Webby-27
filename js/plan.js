@@ -143,7 +143,7 @@ function toggleCard(root, button) {
   card.className = "card " + (open ? "" : "shut");
   card.innerHTML = `<h3>${s.kind === "lecture" ? l.title : `Long Shot, round ${l.number}`}</h3>
     <p>${open ? what : `Finish ${Progress.current().kind === "lecture" ? `the lesson ${Progress.current().lesson.number} lecture` : `the lesson ${Progress.current().lesson.number} game`} ${before === Progress.current() ? "to open this" : "first, then keep going to reach this"}.`}</p>
-    ${open ? `<a class="btn" href="#${s.id}">${s.kind === "lecture" ? (done ? "Go through it again" : `Start for up to ${LECTURE_POINTS + 4 * QUIZ_POINTS} points`) : (done ? "Play again" : "Play for up to 40 points")}</a>` : ""}`;
+    ${open ? `<a class="btn" href="#${s.id}">${s.kind === "lecture" ? (done ? "Go through it again" : `Start for up to ${LECTURE_POINTS + PRACTICE[s.lesson.number - 1].quiz.length * QUIZ_POINTS} points`) : (done ? "Play again" : "Play for up to 40 points")}</a>` : ""}`;
   button.closest(".stop").append(card);
   button.closest(".unit").classList.add("top");
   button.setAttribute("aria-expanded", "true");
