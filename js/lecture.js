@@ -23,7 +23,7 @@ function renderLecture(root, lesson) {
     $("#stage").innerHTML = mode === "video"
       ? lesson.video ? `<video controls src="${lesson.video}"></video>` : `<div class="blank"><h2>${lesson.title}</h2><p>The lesson video goes here.</p></div>`
       : lesson.slidesReady ? `<img src="${file}" alt="Slide ${at + 1}: ${lesson.slides[at]}">`
-      : `<div class="blank">${at === 0 ? goatArt() : ""}<h2>${lesson.slides[at]}</h2><p>Slide ${at + 1} goes here.</p></div>`;
+      : `<div class="blank"><h2>${lesson.slides[at]}</h2><p>Slide ${at + 1} goes here.</p></div>`;
     $("#count").textContent = mode === "video" ? "Video" : `${at + 1} of ${total}`;
     $("#back").disabled = mode === "slides" && at === 0;
     $("#next").textContent = mode === "video" || at === total - 1 ? "On to practice" : "Next";

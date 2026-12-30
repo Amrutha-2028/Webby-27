@@ -1,5 +1,5 @@
-/* Long Shot. Type any right answer; the less common it is, the farther the goat gallops.
-   The view behind it is drawn in js/scene.js. */
+/* Long Shot. Type any right answer; the less common it is, the farther the goat gets.
+   The valley behind it is drawn in js/scene.js. */
 
 const SECONDS = 30;
 
@@ -9,35 +9,33 @@ function renderGame(root, lesson) {
   root.innerHTML = `<div class="arena">
     <div class="view">
       <canvas id="view" aria-hidden="true"></canvas>
-      <div class="arena-top"><a class="icon" href="#plan" aria-label="Leave game">${ICON.close}</a><p class="game-name">Long Shot</p><p class="score"><span class="sr">Score </span><span id="score">0</span></p></div>
+      <div class="arena-top"><a class="icon" href="#plan" aria-label="Leave game">${ICON.close}</a><p class="game-name">Long Shot</p><p class="score"><span class="sr">Score </span><span id="score">0</span> <small>of ${round.length * 100}</small></p></div>
       <div class="ask" id="ask"></div>
-      <div id="names" aria-hidden="true"></div>
-      <p class="ends" aria-hidden="true"><span>Common</span><span>Rare</span></p>
     </div>
     <div class="below" id="below"></div>
   </div>`;
   const $ = s => root.querySelector(s), ask = $("#ask"), below = $("#below");
-  const scene = makeScene($("#view"), lesson.unit);
+  const scene = makeScene($("#view"), lesson.unit, round.length * 100, Progress.best(lesson.number));
   const total = () => shots.reduce((a, s) => a + s.score, 0);
   const stopClock = () => clearInterval(clock);
   onLeave(() => { stopClock(); scene.stop(); });
 
   function show(html, under = "") {
-    ask.innerHTML = html; below.innerHTML = under; $("#names").innerHTML = "";
+    ask.innerHTML = html; below.innerHTML = under;
     scrollTo(0, 0);
     ask.querySelector("h1").focus({ preventScroll: true });
   }
 
   function intro() {
     show(`<h1 tabindex="-1">Think past the first answer</h1>
-      <p>${round.length} prompts. Any right answer scores, and the goat runs farther for the ones fewer people think of.</p>
+      <p>Get the goat across the valley in ${round.length} prompts. Every point is a step forward, and answers fewer people think of are worth more.</p>
       <form id="go"><button class="btn">Begin</button><label class="check"><input type="checkbox" id="timed" checked>${SECONDS} seconds per prompt</label></form>`);
     $("#go").addEventListener("submit", e => { e.preventDefault(); timed = $("#timed").checked; prompt(); });
   }
 
   function prompt() {
     live = round[shots.length]; left = SECONDS;
-    $("#score").textContent = total(); scene.place(); scene.dim();
+    $("#score").textContent = total(); scene.rest();
     show(`<p class="step">${shots.length + 1} of ${round.length}</p>
       <h1 tabindex="-1" id="q">${live.ask}</h1>
       <form id="answer"><input id="guess" type="text" placeholder="Type an answer" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" aria-labelledby="q" aria-describedby="hint">
@@ -69,16 +67,16 @@ function renderGame(root, lesson) {
     stopClock();
     const score = hit ? TIERS[hit.tier] : 0, n = shots.length, fresh = hit && Progress.find(lesson.number, n, hit.name);
     if (fresh) added++;
-    shots.push({ ask: live.ask, name: hit && hit.name, score, x: .16 + score / 100 * .72 + (n % 4) * .018 });
+    shots.push({ ask: live.ask, name: hit && hit.name, score });
     const said = !hit ? "" : ["Most people say that one.", "A solid pick.", "Not many people say that.", "Rare answer.", "That’s a long shot."][hit.tier];
     show(`<h1 tabindex="-1" class="${hit ? "said" : ""}">${hit ? hit.name : "No answer this time"}</h1>
-      <p>${hit ? `${said} ${score} points${fresh ? ", and a new find" : ""}.` : "Scroll down for answers that would have scored."}</p>
+      <p>${hit ? `${said} ${score} points${fresh ? ", and a new find" : ""}. ${total() < round.length * 100 ? `${round.length * 100 - total()} to the summit.` : "That’s the summit!"}` : "The goat stays put. Scroll down for answers that would have scored."}</p>
       <button type="button" class="btn" id="on">${n + 1 < round.length ? "Next prompt" : "See your round"}</button>`,
       `<h2>${live.ask}</h2><dl class="rows">${live.a.map((group, t) => `<div><dt>${TIERS[t]}</dt><dd>${group.map(e => e.split("|")[0]).map(w => `<span class="${hit && hit.name === w ? "you" : ""}">${w}</span>`).join("")}</dd></div>`).reverse().join("")}</dl>
       <p class="fine">Points are our estimate of how common each answer is, not player data.</p>`);
     $("#on").addEventListener("click", () => shots.length < round.length ? prompt() : finish());
-    if (hit) scene.launch(shots[n].x, () => { if (ask.isConnected) $("#score").textContent = total(); });
-    else scene.place(null, "graze");
+    if (hit) scene.launch(total(), hit.name, points => ($("#score").textContent = points));
+    else scene.rest("graze");
   }
 
   function finish() {
@@ -89,20 +87,9 @@ function renderGame(root, lesson) {
       <p>${old === undefined ? `Lesson ${lesson.number} is lit. You earned ${gamePoints(score)} points.` : score > old ? `That beats your best of ${old}.` : `Your best is still ${old}.`}${added ? ` <a href="#finds">${added} new ${added === 1 ? "find" : "finds"}</a>.` : ""}</p>
       <div class="row">${next && Progress.open(next) ? `<a class="btn" href="#${next.id}">Go to lesson ${next.lesson.number}</a>` : `<a class="btn" href="#plan">Back to the plan</a>`}<button type="button" class="btn quiet" id="again">Play again</button></div>`,
       `<h2>Your round</h2><dl class="rows">${shots.map(s => `<div><dt>${s.score}</dt><dd><strong>${s.name || "Skipped"}</strong><em>${s.ask}</em></dd></div>`).join("")}</dl>`);
-    $("#again").addEventListener("click", () => { shots.length = added = 0; scene.clear(); $("#score").textContent = 0; prompt(); });
-    const best = Math.max(0, ...shots.filter(s => s.score).map(s => s.x)); // it ends the round at its farthest light
-    scene.place(best || null, best ? "stand" : "graze"); scene.showAll(); labels();
+    $("#again").addEventListener("click", () => { shots.length = added = 0; scene.restart(Progress.best(lesson.number)); $("#score").textContent = 0; prompt(); });
+    scene.overview();
   }
 
-  // Name each light on the final picture, stacking names that would overlap.
-  function labels() {
-    const wide = $("#view").clientWidth; let lastX = -999, rise = 0;
-    $("#names").innerHTML = shots.filter(s => s.score).sort((a, b) => a.x - b.x).map(s => {
-      const [x, y] = scene.point(s.x);
-      rise = x - lastX < 170 ? rise + 24 : 0; lastX = x;
-      return `<span style="right:${wide - x - 14}px;top:${y + 16 + rise}px">${s.name}</span>`;
-    }).join("");
-  }
-  onLeave(on(window, "resize", () => { if ($("#names").innerHTML) labels(); }));
   intro();
 }

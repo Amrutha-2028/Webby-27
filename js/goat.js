@@ -49,6 +49,7 @@ addEventListener("pointermove", e => {
 }, { passive: true });
 
 // The ledge the goat stands on at the top of the lesson plan.
-const cragArt = `<svg class="crag" viewBox="0 0 640 420" aria-hidden="true"><defs><linearGradient id="crag" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="var(--crag)"/><stop offset=".92" stop-color="var(--ground)"/></linearGradient></defs>
-  <path d="M0 420 62 352 104 340 150 262 196 236 214 150 238 96 262 84H452L486 104 498 164 540 214 552 282 604 330 640 420Z" fill="url(#crag)"/>
-  <path d="M262 84H452L486 104 420 122 372 112 318 130 238 96ZM196 236l52-30 24 34-40 52-82-30ZM498 164l42 50-46 20-26-32Z" fill="var(--crag-lit)"/></svg>`;
+const cragArt = `<svg class="crag" viewBox="0 0 640 420" aria-hidden="true">
+  <path fill="var(--crag)" d="M0 420 62 352 104 340 150 262 196 236 214 150 238 96 262 84H452L486 104 498 164 540 214 552 282 604 330 640 420Z"/>
+  <path fill="var(--crag-2)" d="M420 122 452 84 486 104 498 164 540 214 552 282 604 330 640 420H372L436 330 398 262 432 190ZM150 262l46-26 18 66-52 60 22 58H70l34-80Z"/>
+  <path fill="var(--crag-lit)" d="M262 84H452L486 104 420 122 372 112 318 130 238 96ZM196 236l52-30 24 34-40 52-18 10ZM498 164l42 50-46 20-26-32Z"/></svg>`;

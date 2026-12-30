@@ -1,15 +1,15 @@
-/* The lesson plan: five valleys, each with four stops on a trail of light. */
+/* The lesson plan: five valleys, each with four stops on a trail. */
 
-const ROW = 148, TOP = 148, SIDE = 92; // spacing of the path in pixels
+const ROW = 118, TOP = 118, SIDE = 92; // spacing of the path in pixels
 
 // The trail inside one unit. It also comes in over the last ridge and leaves behind the next one.
 function wire(count, isLit, first, last) {
   const x = i => 280 + (i % 2 ? SIDE : -SIDE), y = i => TOP + i * ROW;
-  const curve = i => `M${x(i)} ${y(i)}C${x(i)} ${y(i) + ROW * .62} ${x(i + 1)} ${y(i + 1) - ROW * .62} ${x(i + 1)} ${y(i + 1)}`;
-  const part = (d, lit) => (lit ? `<path d="${d}" class="haze"/>` : "") + `<path d="${d}" class="${lit ? "lit" : ""}"/>`;
+  const leg = i => `M${x(i)} ${y(i)}V${y(i) + 38}L${x(i + 1)} ${y(i + 1) - 38}V${y(i + 1)}`; // a switchback
+  const part = (d, lit) => `<path d="${d}" class="${lit ? "lit" : ""}"/>`;
   let out = first ? "" : part(`M${x(0)} 0V${y(0)}`, isLit(-1));
-  for (let i = 0; i < count; i++) if (i < count - 1 || !last) out += part(curve(i), isLit(i));
-  if (!last) out += part(`M${x(count)} ${y(count)}V${y(count - 1) + 84 + 151}`, isLit(count - 1));
+  for (let i = 0; i < count; i++) if (i < count - 1 || !last) out += part(leg(i), isLit(i));
+  if (!last) out += part(`M${x(count)} ${y(count)}V${y(count - 1) + 60 + 121}`, isLit(count - 1));
   return `<svg class="wire" viewBox="0 0 560 ${TOP + ROW * count}" aria-hidden="true">${out}</svg>`;
 }
 
@@ -22,12 +22,11 @@ function renderPlan(root) {
       ${landArt(u + 1)}
       <div class="unit-in">
         <div class="about">
-          <p class="unit-no">Unit ${u + 1}</p>
-          <h2 id="unit-${u + 1}">${unit.title}</h2>
+          <h2 id="unit-${u + 1}"><span>Unit ${u + 1}</span> ${unit.title}</h2>
           <p class="blurb">${unit.blurb}</p>
-          <p class="meter"><span class="pips">${stops.map(s => `<i class="${Progress.done(s) ? "on" : ""}"></i>`).join("")}</span>${lit} of ${stops.length} lit</p>
+          <p class="meter">${lit} of ${stops.length} done</p>
         </div>
-        <ol class="path" style="height:${TOP + ROW * (stops.length - 1) + 84}px">
+        <ol class="path" style="height:${TOP + ROW * (stops.length - 1) + 60}px">
           ${wire(stops.length, i => { const s = STOPS[stops[0].index + i]; return !!s && Progress.done(s); }, u === 0, u === UNITS.length - 1)}
           ${stops.map((s, i) => stopHTML(s, i, now)).join("")}
         </ol>
@@ -74,7 +73,7 @@ function startHTML(now) {
   const l = now && now.lesson;
   const words = !now ? ["All ten lessons", "You made it to the top", "Every lesson is lit. Go back for the answers you haven’t found yet.", "#finds", "See your finds"]
     : now.kind === "lecture" ? [`Currently on lesson ${l.number}`, l.title, l.learn, `#${now.id}`, "Start the lecture"]
-    : [`Currently on lesson ${l.number}`, "Now play Long Shot", `4 prompts on ${l.title}. The goat runs farther for answers fewer people think of.`, `#${now.id}`, "Play"];
+    : [`Currently on lesson ${l.number}`, "Now play Long Shot", `4 prompts on ${l.title}. Rarer answers take the goat farther.`, `#${now.id}`, "Play"];
   return `<section class="start u${(l ? l.unit : 4) + 1}">
     ${landArt(9)}
     <div class="start-in">
@@ -121,7 +120,7 @@ function stopHTML(s, i, now) {
   return `<li class="stop ${i % 2 ? "right" : "left"} ${s === now ? "now" : ""}" style="top:${TOP + i * ROW}px">
     ${s === now ? `<span class="perch">${goatArt()}</span>` : ""}
     <button type="button" class="node ${s.kind} ${state}" data-stop="${s.index}" aria-expanded="false"
-      aria-label="${title}, ${note}, ${state === "done" ? "finished" : state === "open" ? "ready to start" : "locked"}">${open ? ICON[s.kind] : ICON.lock}</button>
+      aria-label="${title}, ${note}, ${state === "done" ? "finished" : state === "open" ? "ready to start" : "locked"}">${s.kind === "lecture" ? l.number : ICON.game}</button>
     <p class="tag" aria-hidden="true"><strong>${title}</strong><span>${note}</span></p>
   </li>`;
 }

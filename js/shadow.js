@@ -8,15 +8,23 @@ const POSES = {
 const mix = (a, b, k) => a + (b - a) * k;
 const mixPose = (a, b, k) => ({ legs: a.legs.map((l, i) => l.map((v, j) => mix(v, b.legs[i][j], k))), neck: mix(a.neck, b.neck, k), lift: mix(a.lift || 0, b.lift || 0, k), rock: mix(a.rock || 0, b.rock || 0, k) });
 
-// One moment of a gallop. stride counts strides, so 2.5 is halfway through the third.
+// One moment of a gallop: gather, push off, hang in the air, reach, land. stride counts strides, so 2.5 is halfway through the third.
 function gallop(stride) {
   const leg = (offset, fold) => {
-    const p = (((stride + offset) % 1) + 1) % 1, thigh = .08 + .92 * Math.cos(p * 2 * Math.PI);
+    const p = (((stride + offset) % 1) + 1) % 1, thigh = .06 + 1.02 * Math.cos(p * 2 * Math.PI);
     return [thigh, thigh - (p > .5 ? Math.sin((p - .5) * 2 * Math.PI) * fold : 0)]; // the knee folds as the leg swings forward
   };
   const turn = stride * 2 * Math.PI;
-  return { legs: [leg(0, 1.5), leg(.12, 1.5), leg(.48, 1.7), leg(.6, 1.7)], neck: .1 * Math.sin(turn), lift: .16 * (1 - Math.cos(turn * 1)) / 2, rock: .09 * Math.sin(turn + .8) };
+  return { legs: [leg(0, 1.5), leg(.1, 1.5), leg(.46, 1.7), leg(.56, 1.7)], neck: .16 * Math.sin(turn), lift: .3 * (1 - Math.cos(turn)) / 2, rock: .15 * Math.sin(turn + .8) };
 }
+
+// One moment of a jump, from push-off (0) to landing (1).
+const LEAP = [
+  { legs: [[-.95, -1.1], [-.75, -.95], [1.15, -.7], [.95, -.9]], neck: .18, rock: -.42 },
+  { legs: [[-1.05, -1.5], [-.85, -1.3], [1.2, .55], [1, .3]], neck: 0, rock: -.05 },
+  { legs: [[.35, -.75], [.55, -.5], [.6, .45], [.35, .2]], neck: -.12, rock: .3 }
+];
+const leap = k => k < .5 ? mixPose(LEAP[0], LEAP[1], k * 2) : mixPose(LEAP[1], LEAP[2], k * 2 - 1);
 
 // (x, y) is the ground under the goat and size is its height at the shoulder, both in pixels.
 function drawShadowGoat(c, x, y, size, pose, tilt = 0) {
