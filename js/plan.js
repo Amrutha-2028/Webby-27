@@ -25,7 +25,7 @@ function renderPlan(root) {
           <p class="unit-no">Unit ${u + 1}</p>
           <h2 id="unit-${u + 1}">${unit.title}</h2>
           <p class="blurb">${unit.blurb}</p>
-          <p class="meter"><span class="pips">${stops.map(s => `<i class="${Progress.done(s) ? "on" : ""}"></i>`).join("")}</span>${lit} of ${stops.length} lit</p>
+          <p class="badge ${Progress.unitDone(u) ? "got" : ""}">${ICON.badge}${unit.badge}${Progress.unitDone(u) ? "" : " (locked)"}</p>${stops.map(s => `<i class="${Progress.done(s) ? "on" : ""}"></i>`).join("")}</span>${lit} of ${stops.length} lit</p>
         </div>
         <ol class="path" style="height:${TOP + ROW * (stops.length - 1) + 84}px">
           ${wire(stops.length, i => { const s = STOPS[stops[0].index + i]; return !!s && Progress.done(s); }, u === 0, u === UNITS.length - 1)}
@@ -112,7 +112,7 @@ function toggleCard(root, button) {
   card.className = "card " + (open ? "" : "shut");
   card.innerHTML = `<h3>${s.kind === "lecture" ? l.title : `Long Shot, round ${l.number}`}</h3>
     <p>${open ? what : `Finish ${Progress.current().kind === "lecture" ? `the lesson ${Progress.current().lesson.number} lecture` : `the lesson ${Progress.current().lesson.number} game`} ${before === Progress.current() ? "to open this" : "first, then keep going to reach this"}.`}</p>
-    ${open ? `<a class="btn" href="#${s.id}">${s.kind === "lecture" ? (done ? "Go through it again" : `Start for up to ${LECTURE_POINTS + 4 * QUIZ_POINTS} points`) : (done ? "Play again" : "Play for up to 40 points")}</a>` : ""}`;
+    ${open ? `<a class="btn" href="#${s.id}">${s.kind === "lecture" ? (done ? "Go through it again" : `Start for up to ${LECTURE_POINTS + 4 * QUIZ_POINTS + 6 * SORT_POINTS} points`) : (done ? "Play again" : "Play for up to 40 points")}</a>` : ""}`;
   button.closest(".stop").append(card);
   button.closest(".unit").classList.add("top");
   button.setAttribute("aria-expanded", "true");
