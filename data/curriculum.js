@@ -86,7 +86,7 @@ const UNITS = [
   },
   {
     title: "Smart Study Habits & Mini-Projects",
-    badge: "Locked In", //I know it's a cringey name, but it's all I could think of.
+    badge: "Locked In",
     blurb: "Use AI to learn more instead of skipping the learning, then build something small.",
     lessons: [
       {
