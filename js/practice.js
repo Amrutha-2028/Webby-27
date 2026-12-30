@@ -50,6 +50,7 @@ function renderPractice(root, lesson, earned) {
   function go(to) { at = to; at < steps.length ? show() : finish(); scrollTo(0, 0); }
 
   function finish(skipped) {
+    earned += Progress.finishSort(lesson.number, sorted);
     earned += Progress.finishQuiz(lesson.number, right); drawBar();
     root.innerHTML = `<div class="result u${lesson.unit + 1}">
       ${landArt(lesson.number)}
