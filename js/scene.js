@@ -1,6 +1,6 @@
 /* The Long Shot view: a ridge at dusk. Its slope is a probability curve, so the
    high ground on the left is what everyone says and the far right is the long tail.
-   Each answer is a light thrown from the summit, and its trail stays in the sky. */
+   Each answer is a light on the ridge, and the shadow goat (js/shadow.js) gallops down to it. */
 
 // Horizon colours for each unit, blue to purple: [high sky, low sky, horizon]
 const DUSK = [
@@ -11,8 +11,8 @@ const GROUND = "#0e0b2b", LIGHT = "255, 222, 133";
 
 function makeScene(canvas, unit) {
   const ctx = canvas.getContext("2d"), still = document.createElement("canvas");
-  const trails = []; // { x: 0..1 across the view, glow: 0..1 }
-  let w = 0, h = 0, frame = 0;
+  const lights = []; // { x: 0..1 across the view, glow: 0..1 }
+  let w = 0, h = 0, frame = 0, goat = { to: null, pose: POSES.stand }; // to: the light it is at, or null for the summit
 
   // Same "random" sky every time.
   const noise = seed => { const v = Math.sin(seed * 127.1) * 43758.5453; return v - Math.floor(v); };
@@ -57,29 +57,25 @@ function makeScene(canvas, unit) {
     c.lineTo(w, h); c.lineTo(0, h); c.closePath(); c.fillStyle = GROUND; c.fill();
   }
 
-  function trail(t, upTo = 1) {
-    const [x0, y0] = point(.1), [x1, y1] = point(t.x), cx = x0 + (x1 - x0) * .45, cy = Math.min(y0, y1) - h * (.05 + .13 * t.x);
-    const at = k => [(1 - k) ** 2 * x0 + 2 * k * (1 - k) * cx + k * k * x1, (1 - k) ** 2 * y0 + 2 * k * (1 - k) * cy + k * k * y1];
-    ctx.lineCap = "butt";
-    const steps = 70, last = Math.max(1, Math.round(steps * upTo));
-    for (const [width, strength] of [[9, .07], [4, .16], [1.6, .95]]) {
-      ctx.lineWidth = width;
-      for (let i = 0; i < last; i++) {
-        ctx.strokeStyle = `rgba(${LIGHT}, ${strength * t.glow * (.12 + .88 * (i / last) ** 1.5)})`;
-        ctx.beginPath(); ctx.moveTo(...at(i / steps)); ctx.lineTo(...at((i + 1.04) / steps)); ctx.stroke();
-      }
-    }
-    const [x, y] = at(last / steps), r = upTo < 1 ? 24 : 34;
+  function light(t) {
+    const [x, y] = point(t.x), r = 34;
     const halo = ctx.createRadialGradient(x, y, 0, x, y, r);
     [[0, 1, "255,250,232"], [.07, .9, LIGHT], [.16, .42, LIGHT], [.35, .16, LIGHT], [.65, .04, LIGHT], [1, 0, LIGHT]].forEach(([at, a, c]) => halo.addColorStop(at, `rgba(${c},${a * t.glow})`));
     ctx.fillStyle = halo; ctx.fillRect(x - r, y - r, r * 2, r * 2);
   }
 
-  function draw(flying, upTo) {
+  const tall = () => Math.max(21, Math.min(29, w * .022)); // the goat's height at the shoulder, in pixels
+  const home = () => Math.max(.1, tall() * 1.05 / w); // where it waits on the summit
+  const beside = x => Math.max(home(), x - tall() * 1.15 / w); // it stops with its nose at the light
+
+  function draw() {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(still, 0, 0);
     ctx.scale(canvas.width / w, canvas.height / h);
-    trails.forEach(t => trail(t, t === flying ? upTo : 1));
+    lights.forEach(light);
+    const size = tall(), at = goat.at === undefined ? goat.to === null ? home() : beside(goat.to) : goat.at, d = size * .5 / w;
+    const lean = Math.atan2(slope(at + d) - slope(at - d), size), tilt = Math.max(-.5, Math.min(.5, lean)); // on steep ground it leans less than the slope
+    drawShadowGoat(ctx, at * w, slope(at) + 1 + size * .3 * Math.abs(Math.tan(lean) - Math.tan(tilt)), size, goat.pose, tilt);
   }
 
   function size() {
@@ -91,23 +87,30 @@ function makeScene(canvas, unit) {
 
   return {
     point,
-    // Throw a light to x (0..1). Calls back when it lands.
+    // Gallop along the ridge to a light at x (0..1). It brightens, and landed is called, when the goat gets there.
     launch(x, landed) {
       cancelAnimationFrame(frame);
-      trails.forEach(t => (t.glow = .35));
-      const t = { x, glow: 1 }; trails.push(t);
+      lights.forEach(t => (t.glow = .35));
+      const t = { x, glow: 1 }; lights.push(t);
+      goat = { to: x, pose: POSES.stand };
       if (calm()) { draw(); return landed(); }
-      const begin = performance.now(), length = 700 + x * 900;
+      const begin = performance.now(), length = 520 + x * 1900, from = home();
       const tick = now => {
-        const k = Math.min(1, Math.max(0, (now - begin) / length));
-        draw(t, 1 - (1 - k) ** 2.2);
+        const k = Math.min(1, Math.max(0, (now - begin) / length)), to = beside(x);
+        const part = k < .2 ? k * k / .32 : k > .85 ? 1 - (1 - k) ** 2 / .24 : (k - .1) / .825; // speed up, run, slow down
+        const at = mix(from, to, Math.min(1, part)), effort = Math.min(1, k * 9, (1 - k) * 9);
+        t.glow = k < 1 ? .5 + .12 * Math.sin(now / 130) : 1;
+        goat = k < 1 ? { to: x, at, pose: mixPose(POSES.stand, gallop((at - from) * w / (tall() * 3.7)), effort) } : { to: x, pose: POSES.stand };
+        draw();
         if (k < 1) frame = requestAnimationFrame(tick); else landed();
       };
       frame = requestAnimationFrame(tick);
     },
-    dim() { trails.forEach(t => (t.glow = .3)); draw(); },
-    showAll() { trails.forEach(t => (t.glow = .95)); draw(); },
-    clear() { trails.length = 0; draw(); },
+    // Put the goat on the summit, or beside the light at x.
+    place(x = null, pose = "stand") { cancelAnimationFrame(frame); goat = { to: x, pose: POSES[pose] }; draw(); },
+    dim() { lights.forEach(t => (t.glow = .3)); draw(); },
+    showAll() { lights.forEach(t => (t.glow = .95)); draw(); },
+    clear() { lights.length = 0; draw(); },
     stop() { cancelAnimationFrame(frame); watch.disconnect(); }
   };
 }

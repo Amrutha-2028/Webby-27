@@ -39,6 +39,8 @@ function renderPlan(root) {
       <button type="button" class="plain" id="reset">Start over</button>
     </footer>`;
 
+  if (now) root.insertAdjacentHTML("beforeend", `<button type="button" class="btn back-to" id="back-to" data-find hidden>${ICON.arrow}Back to lesson ${now.lesson.number}</button>`);
+  if (now) guide(root);
   walkOn(root, now);
   root.querySelectorAll(".node").forEach(b => b.addEventListener("click", () => toggleCard(root, b)));
   root.querySelector("#open-all").addEventListener("click", () => {
@@ -51,34 +53,63 @@ function renderPlan(root) {
   });
 }
 
+// The buttons that scroll to the current lesson. One floats at the bottom while that lesson is off screen.
+function guide(root) {
+  const here = root.querySelector(".stop.now"), node = here.querySelector(".node"), tag = root.querySelector("#back-to"), seen = new Set();
+  root.querySelectorAll("[data-find]").forEach(b => b.addEventListener("click", () => {
+    here.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" });
+    node.focus({ preventScroll: true });
+  }));
+  const watch = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    tag.hidden = seen.size > 0;
+    tag.classList.toggle("up", node.getBoundingClientRect().top < 0);
+  }, { rootMargin: "-64px 0px 0px" });
+  watch.observe(node); watch.observe(root.querySelector(".next .row"));
+  onLeave(() => watch.disconnect());
+}
+
 // The top of the page: the goat, and the one thing to do next.
 function startHTML(now) {
-  const lit = LESSONS.map(l => Progress.lessonDone(l.number)), count = lit.filter(Boolean).length, l = now && now.lesson;
-  const words = !now ? ["All ten lessons", "You made it to the top", "Every star is lit. Go back for the answers you haven’t found yet.", "#finds", "See your finds"]
-    : now.kind === "lecture" ? [`Lesson ${l.number}`, l.title, l.learn, `#${now.id}`, "Start the lecture"]
-    : [`Lesson ${l.number}`, "Now play Long Shot", `4 prompts on ${l.title}. The answers fewer people think of go farther.`, `#${now.id}`, "Play"];
+  const l = now && now.lesson;
+  const words = !now ? ["All ten lessons", "You made it to the top", "Every lesson is lit. Go back for the answers you haven’t found yet.", "#finds", "See your finds"]
+    : now.kind === "lecture" ? [`Currently on lesson ${l.number}`, l.title, l.learn, `#${now.id}`, "Start the lecture"]
+    : [`Currently on lesson ${l.number}`, "Now play Long Shot", `4 prompts on ${l.title}. The goat runs farther for answers fewer people think of.`, `#${now.id}`, "Play"];
   return `<section class="start u${(l ? l.unit : 4) + 1}">
     ${landArt(9)}
     <div class="start-in">
-      <div class="next"><p>${words[0]}</p><h1>${words[1]}</h1><p>${words[2]}</p><a class="btn" href="${words[3]}">${words[4]}</a></div>
-      <figure class="lights">${starsArt(lit)}<figcaption>${count === 0 ? "Each lesson lights a star" : `${count} of 10 stars lit`}</figcaption></figure>
+      <div class="next"><p>${words[0]}</p><h1>${words[1]}</h1><p>${words[2]}</p><div class="row"><a class="btn" href="${words[3]}">${words[4]}</a>${now ? `<button type="button" class="btn quiet" data-find>See it on the trail</button>` : ""}</div></div>
       <div class="peak">${cragArt}<span class="hero-goat">${goatArt(now ? "idle" : "glad")}</span></div>
     </div>
   </section>`;
 }
 
-// After a stop is finished, the goat hops along to the next one.
+// After a stop is finished, the goat leaps to the next one: crouch, one clean arc, land, turn to face the lesson.
+// A new unit is farther away, so it takes a few leaps of the same size.
 function walkOn(root, now) {
   const from = Progress.justDone, goat = root.querySelector(".perch");
   if (!from || !goat || calm() || from.index !== now.index - 1) return;
   const a = root.querySelector(`[data-stop="${from.index}"]`).getBoundingClientRect(), b = root.querySelector(`[data-stop="${now.index}"]`).getBoundingClientRect();
-  const dx = a.x - b.x, dy = a.y - b.y, hops = 4, frames = [];
-  for (let i = 0; i <= hops * 6; i++) {
-    const t = i / (hops * 6), hop = Math.abs(Math.sin(t * hops * Math.PI));
-    frames.push({ transform: `translate(${dx * (1 - t)}px, ${dy * (1 - t) - hop * 26}px) scaleX(${dx > 0 ? -1 : 1}) rotate(${(hop - .5) * -7}deg)` });
+  const dx = a.x - b.x, dy = a.y - b.y, leaps = Math.max(1, Math.round(Math.hypot(dx, dy) / 240)), face = dx > 0 ? -1 : 1;
+  const crouch = 190, air = 560, land = 190, turn = face < 0 ? 170 : 0, wait = 450;
+  const total = leaps * (crouch + air) + land + turn, high = Math.abs(dy) / leaps * .25 + 46, frames = [];
+  const pose = (ms, x, y, wide, tall, tilt, side = face) => frames.push({ offset: Math.min(1, ms / total), transform: `translate(${x}px, ${y}px) scale(${side * wide}, ${tall}) rotate(${tilt}deg)` });
+  pose(0, dx, dy, 1, 1, 0);
+  for (let n = 0; n < leaps; n++) {
+    const start = n * (crouch + air), at = k => 1 - (n + k) / leaps;
+    pose(start + crouch * .6, dx * at(0), dy * at(0), 1.08, .84, 0);
+    for (let i = 0; i <= 24; i++) {
+      const k = i / 24, stretch = Math.sin(k * Math.PI);
+      pose(start + crouch + air * k, dx * at(k), dy * at(k) - 4 * high * k * (1 - k), 1 - .04 * stretch, 1 + .06 * stretch, -11 * Math.cos(k * Math.PI) * Math.min(1, k * 6, (1 - k) * 6));
+    }
   }
-  frames.push({ transform: "none" });
-  goat.animate(frames, { duration: 1500, delay: 350, fill: "backwards", easing: "linear" });
+  pose(total - turn - land * .6, 0, 0, 1.09, .82, 0);
+  pose(total - turn, 0, 0, 1, 1, 0);
+  if (turn) pose(total, 0, 0, 1, 1, 0, 1);
+  goat.animate(frames, { duration: total, delay: wait, fill: "backwards" });
+  // Its legs stretch out while it is in the air.
+  const wear = (mood, ms) => setTimeout(() => goat.isConnected && (goat.innerHTML = goatArt(mood)), wait + ms);
+  for (let n = 0; n < leaps; n++) { wear("glad", n * (crouch + air) + crouch); wear("idle", (n + 1) * (crouch + air)); }
 }
 
 function stopHTML(s, i, now) {

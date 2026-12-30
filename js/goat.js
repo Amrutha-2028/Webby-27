@@ -2,6 +2,8 @@
    Moods: idle, glad, wow, nap. Its colours are the --coat, --horn, --hoof and --nose
    variables in css/style.css. Original artwork. */
 
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches; // true when someone has asked for less motion
+
 function goatArt(mood = "idle") {
   const nap = mood === "nap", glad = mood === "glad", wow = mood === "wow";
   // One leg: a tapered post with a hoof. The far pair is drawn darker, behind the coat.
@@ -50,11 +52,3 @@ addEventListener("pointermove", e => {
 const cragArt = `<svg class="crag" viewBox="0 0 640 420" aria-hidden="true"><defs><linearGradient id="crag" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="var(--crag)"/><stop offset=".92" stop-color="var(--ground)"/></linearGradient></defs>
   <path d="M0 420 62 352 104 340 150 262 196 236 214 150 238 96 262 84H452L486 104 498 164 540 214 552 282 604 330 640 420Z" fill="url(#crag)"/>
   <path d="M262 84H452L486 104 420 122 372 112 318 130 238 96ZM196 236l52-30 24 34-40 52-82-30ZM498 164l42 50-46 20-26-32Z" fill="var(--crag-lit)"/></svg>`;
-
-// Ten stars, one for each lesson. Together they draw a goat.
-const STARS = [[24, 84], [58, 62], [50, 172], [84, 118], [166, 118], [186, 174], [196, 96], [262, 92], [238, 52], [176, 12]];
-function starsArt(lit) {
-  const line = (a, b, on) => `<path d="M${STARS[a]}L${STARS[b]}" class="${on ? "on" : ""}"/>`, all = lit.every(Boolean);
-  return `<svg class="sky-goat" viewBox="0 0 290 190" aria-hidden="true">${STARS.slice(1).map((_, i) => line(i, i + 1, lit[i] && lit[i + 1])).join("")}${line(8, 1, all)}
-    ${STARS.map(([x, y], i) => `${lit[i] ? `<circle cx="${x}" cy="${y}" r="11" class="halo"/>` : ""}<circle cx="${x}" cy="${y}" r="${lit[i] ? 4.500 : 2.800}" class="${lit[i] ? "on" : ""}"/>`).join("")}</svg>`;
-}

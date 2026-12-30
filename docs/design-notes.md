@@ -19,7 +19,7 @@
 - Dot stands at the student's current stop, on the game's summit, and on the finish screen.
 - Round stop = lecture. Square stop = game.
 - Titles use Gabarito. Everything else uses Atkinson Hyperlegible Next, made for easy reading.
-- Long Shot is its own place: a ridge at dusk, the same in light and dark mode. The slope is shaped like the odds a language model gives its next word: a few likely choices, then a long tail. Each answer is a light thrown along it, like a long-exposure photo. Dot throws them from the summit.
+- Long Shot is its own place: a ridge at dusk, the same in light and dark mode. The slope is shaped like the odds a language model gives its next word: a few likely choices, then a long tail. Each answer is a light on the ridge, farther along when it is rarer.
 
 ## Credits
 
@@ -34,9 +34,9 @@ The team picked version 2. Version 1 is kept in the `v1` folder.
 
 What we read, and what it changed:
 
-- Duolingo's art team on [building characters](https://blog.duolingo.com/building-character/) and [shape language](https://blog.duolingo.com/shape-language-duolingos-art-style/): simple construction, a unique silhouette, big eyes, quirk. Our mascot is now a mountain goat, because it belongs in this world. It hops along the trail, headbutts answers across the valley and naps when a prompt is missed.
-- [Bai, Hew and Huang (2020)](https://www.sciencedirect.com/science/article/abs/pii/S1747938X19302908), 30 studies with 3,202 students: students like gamification for enthusiasm, feedback, recognition and goals. They dislike it when it adds nothing useful or causes anxiety. So the page opens on one next step, each lesson lights a star, and there is no streak.
+- Duolingo's art team on [building characters](https://blog.duolingo.com/building-character/) and [shape language](https://blog.duolingo.com/shape-language-duolingos-art-style/): simple construction, a unique silhouette, big eyes, quirk. Our mascot is now a mountain goat, because it belongs in this world. It leaps along the trail and naps when a quiz question is missed. In Long Shot it is a tiny shadow that gallops along the ridge to each answer's light.
+- [Bai, Hew and Huang (2020)](https://www.sciencedirect.com/science/article/abs/pii/S1747938X19302908), 30 studies with 3,202 students: students like gamification for enthusiasm, feedback, recognition and goals. They dislike it when it adds nothing useful or causes anxiety. So the page opens on one next step, finished lessons light up, and there is no streak.
 - r/duolingo: [a post with about 2,000 upvotes](https://www.reddit.com/r/duolingo/comments/1xyj9eg/can_we_please_opt_out/) asks for a "self-respecting adult mode", and [a survey of 17 learners](https://www.reddit.com/r/duolingo/comments/1ylat39/do_you_ever_do_a_duolingo_lesson_just_to_save/) found 12 motivated by streaks but only 1 who said a streak shows what they learned. So nothing pops up after a lesson, and Finds keeps every answer a student has landed.
 - r/gamification: [a player who would rather collect discoveries than XP](https://www.reddit.com/r/gamification/comments/1yirlvg/how_can_i_make_learning_about_real_life_as/). This is where Finds came from.
 
-The goat, the ledge and the constellation are original drawings, written as code with AI help.
+The goats and the ledge are original drawings, written as code with AI help.

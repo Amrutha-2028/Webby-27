@@ -1,7 +1,6 @@
 /* Page switching, the top bar and dark mode. */
 
 const main = document.getElementById("main"), root = document.documentElement;
-const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const say = text => (document.getElementById("live").textContent = text);
 
 // Clean-up jobs to run when leaving a view (timers, listeners).

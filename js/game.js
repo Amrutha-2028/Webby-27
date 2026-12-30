@@ -1,4 +1,4 @@
-/* Long Shot. Type any right answer; the less common it is, the farther its light travels.
+/* Long Shot. Type any right answer; the less common it is, the farther the goat gallops.
    The view behind it is drawn in js/scene.js. */
 
 const SECONDS = 30;
@@ -10,7 +10,6 @@ function renderGame(root, lesson) {
     <div class="view">
       <canvas id="view" aria-hidden="true"></canvas>
       <div class="arena-top"><a class="icon" href="#plan" aria-label="Leave game">${ICON.close}</a><p class="game-name">Long Shot</p><p class="score"><span class="sr">Score </span><span id="score">0</span></p></div>
-      <span class="thrower" id="thrower" aria-hidden="true"></span>
       <div class="ask" id="ask"></div>
       <div id="names" aria-hidden="true"></div>
       <p class="ends" aria-hidden="true"><span>Common</span><span>Rare</span></p>
@@ -23,12 +22,6 @@ function renderGame(root, lesson) {
   const stopClock = () => clearInterval(clock);
   onLeave(() => { stopClock(); scene.stop(); });
 
-  // The goat stands on the summit and headbutts each light across the valley.
-  function goat(mood = "idle") {
-    const [x, y] = scene.point(.1), t = $("#thrower");
-    t.style.left = `${x}px`; t.style.top = `${y}px`; t.innerHTML = goatArt(mood); t.dataset.mood = mood;
-  }
-
   function show(html, under = "") {
     ask.innerHTML = html; below.innerHTML = under; $("#names").innerHTML = "";
     scrollTo(0, 0);
@@ -37,14 +30,14 @@ function renderGame(root, lesson) {
 
   function intro() {
     show(`<h1 tabindex="-1">Think past the first answer</h1>
-      <p>${round.length} prompts. Any right answer scores, and the ones fewer people think of go farther.</p>
+      <p>${round.length} prompts. Any right answer scores, and the goat runs farther for the ones fewer people think of.</p>
       <form id="go"><button class="btn">Begin</button><label class="check"><input type="checkbox" id="timed" checked>${SECONDS} seconds per prompt</label></form>`);
     $("#go").addEventListener("submit", e => { e.preventDefault(); timed = $("#timed").checked; prompt(); });
   }
 
   function prompt() {
-    live = round[shots.length]; left = SECONDS; goat();
-    scene.dim();
+    live = round[shots.length]; left = SECONDS;
+    $("#score").textContent = total(); scene.place(); scene.dim();
     show(`<p class="step">${shots.length + 1} of ${round.length}</p>
       <h1 tabindex="-1" id="q">${live.ask}</h1>
       <form id="answer"><input id="guess" type="text" placeholder="Type an answer" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" aria-labelledby="q" aria-describedby="hint">
@@ -84,14 +77,8 @@ function renderGame(root, lesson) {
       `<h2>${live.ask}</h2><dl class="rows">${live.a.map((group, t) => `<div><dt>${TIERS[t]}</dt><dd>${group.map(e => e.split("|")[0]).map(w => `<span class="${hit && hit.name === w ? "you" : ""}">${w}</span>`).join("")}</dd></div>`).reverse().join("")}</dl>
       <p class="fine">Points are our estimate of how common each answer is, not player data.</p>`);
     $("#on").addEventListener("click", () => shots.length < round.length ? prompt() : finish());
-    goat(hit ? "idle" : "nap");
-    if (!hit) return;
-    const go = () => ask.isConnected && scene.launch(shots[n].x, () => { $("#score").textContent = total(); goat(hit.tier > 2 ? "wow" : "idle"); });
-    if (calm()) return go();
-    const thrower = $("#thrower");
-    thrower.classList.add("butt");
-    setTimeout(() => thrower.classList.remove("butt"), 520);
-    setTimeout(go, 250);
+    if (hit) scene.launch(shots[n].x, () => { if (ask.isConnected) $("#score").textContent = total(); });
+    else scene.place(null, "graze");
   }
 
   function finish() {
@@ -103,7 +90,8 @@ function renderGame(root, lesson) {
       <div class="row">${next && Progress.open(next) ? `<a class="btn" href="#${next.id}">Go to lesson ${next.lesson.number}</a>` : `<a class="btn" href="#plan">Back to the plan</a>`}<button type="button" class="btn quiet" id="again">Play again</button></div>`,
       `<h2>Your round</h2><dl class="rows">${shots.map(s => `<div><dt>${s.score}</dt><dd><strong>${s.name || "Skipped"}</strong><em>${s.ask}</em></dd></div>`).join("")}</dl>`);
     $("#again").addEventListener("click", () => { shots.length = added = 0; scene.clear(); $("#score").textContent = 0; prompt(); });
-    scene.showAll(); labels(); goat(score >= 240 ? "glad" : "idle");
+    const best = Math.max(0, ...shots.filter(s => s.score).map(s => s.x)); // it ends the round at its farthest light
+    scene.place(best || null, best ? "stand" : "graze"); scene.showAll(); labels();
   }
 
   // Name each light on the final picture, stacking names that would overlap.
@@ -115,7 +103,6 @@ function renderGame(root, lesson) {
       return `<span style="right:${wide - x - 14}px;top:${y + 16 + rise}px">${s.name}</span>`;
     }).join("");
   }
-  onLeave(on(window, "resize", () => { goat($("#thrower").dataset.mood); if ($("#names").innerHTML) labels(); }));
-  goat();
+  onLeave(on(window, "resize", () => { if ($("#names").innerHTML) labels(); }));
   intro();
 }
