@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');const [,,mode,...a]=process.argv;(async()=>{const b=await chromium.launch();
+const open=async()=>{const p=await b.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('requestfailed',r=>console.log('FAIL',r.url()));await p.goto('file://'+__dirname+'/sample2.html');await p.evaluate('ready');return p};
+if(mode=='pick'){const p=await open();for(const t of a){await p.evaluate(t=>{render(t);return Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))},+t);await p.screenshot({path:`${process.env.OUT||'r2'}/p${(+t).toFixed(2).padStart(5,'0')}.jpg`,type:'jpeg',quality:85})}}
+else{const N=+a[0],w=4;const T0=Date.now();await Promise.all([...Array(w)].map(async(_,k)=>{const p=await open();for(let i=k;i<N;i+=w){await p.evaluate(t=>{render(t);return Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))},i/12);await p.screenshot({path:`${process.env.OUT||'r2'}/f${String(i).padStart(4,'0')}.jpg`,type:'jpeg',quality:95})}}));console.log(N,'frames',(Date.now()-T0)/1000,'s')}
+await b.close()})()
