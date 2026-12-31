@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Lab</title>
+    <link rel="stylesheet" href="css/lab.css" />
+  </head>
+  <body>
+    <section
+      id="tmachine-root"
+      class="tmachine-root"
+      aria-labelledby="tmachine-title"
+    >
+      <header class="tmachine-header">
+        <div>
+          <h2 id="tmachine-title" class="tmachine-title">AI Lab</h2>
+          <p class="tmachine-subtitle">
+            Build a dataset, train your model, and see what it can recognise.
+          </p>
+        </div>
+      </header>
+
+      <div id="tmachine-stage" class="tmachine-stage">
+        <svg
+          id="tmachine-cable-layer"
+          class="tmachine-cable-layer"
+          aria-hidden="true"
+        ></svg>
+
+        <div id="tmachine-class-column" class="tmachine-class-column">
+          <h3 class="tmachine-column-label">1. Collect examples</h3>
+          <div id="tmachine-class-list" class="tmachine-class-list"></div>
+          <button
+            type="button"
+            id="tmachine-add-class"
+            class="tmachine-add-class"
+          >
+            + Add a class
+          </button>
+        </div>
+
+        <div class="tmachine-train-column">
+          <div id="tmachine-train-node" class="tmachine-train-node">
+            <h3 class="tmachine-column-label">2. Train</h3>
+            <button
+              type="button"
+              id="tmachine-train-button"
+              class="tmachine-train-button"
+            >
+              Train my model
+            </button>
+            <div class="tmachine-train-progress">
+              <span
+                id="tmachine-train-progress-fill"
+                class="tmachine-train-progress-fill"
+              ></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tmachine-preview-column">
+          <div
+            id="tmachine-preview-panel"
+            class="tmachine-preview-panel tmachine-is-locked"
+          >
+            <h3 class="tmachine-column-label">3. Preview</h3>
+            <div id="tmachine-preview-screen" class="tmachine-preview-screen">
+              <img
+                id="tmachine-preview-image"
+                class="tmachine-preview-image"
+                alt="Your test picture"
+                hidden
+              />
+              <p
+                id="tmachine-preview-placeholder"
+                class="tmachine-preview-placeholder"
+              >
+                Locked. Train your model to open testing.
+              </p>
+            </div>
+            <div class="tmachine-preview-actions">
+              <label class="tmachine-file-button">
+                <input
+                  type="file"
+                  id="tmachine-preview-file"
+                  accept="image/*"
+                  disabled
+                />
+                <span>Upload a test picture</span>
+              </label>
+            </div>
+            <ul
+              id="tmachine-confidence-list"
+              class="tmachine-confidence-list"
+            ></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="js/lab.js"></script>
+  </body>
+</html>
