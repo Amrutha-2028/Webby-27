@@ -1,0 +1,51 @@
+# robot navy
+Okay, so @a this robot looks like it's @b picking out an outfit, right?
+But it's @c not really thinking. It's just matching patterns.
+# sock purple
+This one's a real robot, up on the space station. It's looking for stuff that could block the air vents, and it @a spotted a sock.
+It doesn't know what a sock is. It just @b matched a pattern.
+# met plum
+You've probably used AI like five times today already.
+@a Face unlock. @b Map arrival times. @c Your spam folder. @d Video suggestions. @e Voice assistants.
+Most of it is quiet. It just sits inside other stuff, @f guessing.
+So think for a second. What's @g one app that made a guess about you today? ~1.6
+# rules black
+There are two ways to get a computer to do something.
+One: @a a person writes the rules. Like your bank. If your balance is under a hundred dollars, say @b insufficient funds. Done.
+Two: nobody writes the rules. You @c show it a ton of examples, and it finds the pattern by itself.
+That's your spam filter. @d Spam. @e Not spam. @f Spam. And after a while, it figures out what the spam ones @g have in common.
+# sort orange
+Okay, quick game. @a Rule, or @b learned?
+@c Calculator. ~0.9
+@d Rule. Somebody wrote the math in.
+@e Song recommendations? ~0.9
+@f Learned. It found patterns in what people play.
+@g Vending machine? ~0.8
+@h Rule. You press the button, you get the chips.
+@i A photo app that groups faces? ~0.8
+@j Learned. And some apps do both.
+# narrow cream
+Now, every AI you can use today is @a narrow. It's built for certain kinds of jobs.
+The program that beat the best Go players in the world? @b It can't drive a car.
+@c General AI, the kind that could learn any job like a person can, isn't something experts agree we have.
+And @d superintelligence? Still hypothetical.
+# predgen purple
+AI mostly does two things. @a It predicts. Is this spam? Will it rain?
+Or it @b generates. New text, pictures, music, code.
+It's the same trick underneath, though. @c Patterns, from a huge pile of examples.
+# eliza black
+Here's a story I love. Back in the nineteen sixties, there was a chatbot called @a Eliza.
+You'd type, @b I am feeling sad. And it would say, @c why do you feel sad?
+It was just @d flipping your words around with simple rules. And some people still felt like it understood them.
+Chatbots now are way better. They guess the @e next likely piece of text, over and over.
+But sounding sure and @f being right are not the same thing.
+# good cream
+And look, AI does real good. @a It helps doctors spot problems in medical scans.
+@b AlphaFold predicts the shapes of proteins, and its creators shared the [2024|twenty twenty-four] @c Nobel Prize in chemistry.
+But in both of those, @d people still check the answer.
+# hype orange
+So when somebody says, @a our AI is a hundred percent accurate, or @b this app reads your mind, ask three things.
+@c What does it actually do? @d Who tested it? And @e what happens when it's wrong?
+# exit black
+Before you go. @a Name one thing that learned from data. @b One thing that follows fixed rules. And @c one question you'd ask before you trust a confident answer.
+That's lesson one. @d See you on the next ledge.

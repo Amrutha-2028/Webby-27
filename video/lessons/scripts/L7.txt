@@ -1,0 +1,35 @@
+# prints navy7
+Every time you go online, you @a leave footprints.
+And they're not like the ones in @b snow. @c These don't melt.
+# active white
+Some of them you make on purpose. @a What you post, and what you type. That's your @b active footprint.
+Some happen without you doing anything. @c What phone you have, @d when you're on it, @e how long you stay. That's @f passive.
+And even when you delete something, @g copies can still be out there.
+# trip cream
+So what happens when you send a prompt to an AI? @a It leaves your phone. @b It goes across the internet, to a company's servers.
+And then it might be @c saved, @d reviewed, or @e used to train the next AI.
+# cloud navy7
+People call it the @a cloud. But it's not really a cloud. It's @b a building full of computers.
+# perms paleblue
+Then there's all the stuff apps ask for. @a Camera. @b Microphone. @c Location. @d Contacts.
+Just ask, @e does it really need that? A @f flashlight app doesn't need your contacts.
+And your @g school account might have different rules than your own one.
+# trade blush
+It is a trade. @a Give an app more data, and it can do more for you. But then there's @b more that could get out, or get misused.
+Some tools @c run right on your device, so more of it stays with you.
+# settings paleblue
+Check out this settings page. @a Camera, on. @b Microphone, on. @c Location, off. @d Contacts, on.
+Which ones would you change? And why? ~1.4
+Just know that turning something off @e might not erase what it already has.
+# clean white
+Here's a made-up prompt. @a I'm Jordan Lee, fifteen, at Maple High. My password is [Tiger123|tiger one two three]. My parents are splitting up. Help me plan my study week.
+That's a lot. @b Name, gone. @c Age and school, gone. @d Password? Definitely gone. @e Family stuff, gone.
+Now it says, @f help a high school student plan a busy study week. And you get the @g same help.
+# never navy7
+So here's the never-share list. @a Passwords and codes. @b Your full name, address, phone number, birthday, and ID numbers.
+@c Private school, family, or health stuff. And @d other people's info or photos, unless they said yes.
+# already white
+If you already shared something, don't panic. @a Delete the chat if you can. @b Change that password everywhere you used it. And @c tell an adult you trust.
+# exit black
+Last one. @a Write your privacy rule in one sentence. @b Pick one permission you'll check today. And @c name one adult you could ask for help.
+That's all seven lessons. @d You made it to the top.

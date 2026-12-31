@@ -1,0 +1,44 @@
+# dog navy2
+Nobody ever handed you a @a rulebook for what a dog is.
+You just @b saw a bunch of dogs. @c Big ones, @d tiny ones, that one that @e looks like a mop. And now you know.
+Computers can learn from examples too. Not the way you do, but the @f examples are the whole thing.
+# flow white
+It goes like this. You start with @a data. An @b algorithm goes through it. Out comes a @c model. And the model makes a @d prediction.
+Training just means @e nudging the model, over and over, so it makes fewer mistakes.
+# table navy2
+So let's train one. @a Here's some fruit.
+@b Each row is one example. That's your data.
+@c Length and height are the features. That's what you measured.
+And @d apple or banana is the label. That's the right answer.
+# graph peach
+Now put them on a @a graph. @b Apples end up over here. @c Bananas are long and skinny, so they end up over there.
+Here comes a @d mystery fruit. [7.5|Seven point five] long, [7.7|seven point seven] tall. Where does it land? ~0.8
+@e Right next to the apples. So the model says, @f apple.
+It gives you a confidence score too. That is @g not a promise. It's just how sure the math is.
+# net navy2
+Bigger models use a @a neural network. It sounds scary, but it's just @b layers of tiny math units called @c nodes.
+Stuff goes @d in one side, through the @e hidden layers in the middle, and an @f answer comes out.
+Every connection has a @g weight, which is how loud that signal is. Training is turning all those @h little volume knobs.
+# teach pink
+You can build one yourself, for free. It's called @a Teachable Machine, and it runs in your browser.
+Pick two things, like a @b pencil and a @c marker. Take about @d thirty pictures of each. Then hit @e train.
+Just objects, okay? @f No faces, and no name tags.
+# break sky
+Then comes the fun part. @a Break it.
+Pencil on a desk? @b [98%|Ninety-eight percent] sure. Nice.
+Marker in the dark? @c It says pencil. [61%|Sixty-one percent].
+Now show it a @d banana. ~0.4
+It says @e marker. [74%|Seventy-four percent] sure!
+That's because it only knows two words. It @f has to pick one.
+# why cream
+So why do models mess up? Sometimes there just aren't @a enough examples. Sometimes it's lopsided, like @b fifty pencils and @c five markers.
+And sometimes it learns the wrong clue. If every marker photo was on a @d blue table, maybe all it learned was @e blue table.
+So @f fix one thing, train it again, and test it again.
+# ways paleblue
+Okay, bonus round. There are three main ways to learn. @a Supervised, where the examples come with answers. @b Unsupervised, where it finds groups by itself. And @c reinforcement, where it tries stuff and gets a reward.
+And watch out for @d overfitting. That's when you memorize the practice test, and then @e bomb the real one.
+# acc white
+One more. @a This model got eleven out of sixteen right. That sounds okay.
+But it @b missed two real cases, and it had @c three false alarms.
+So here's your question to take with you. When is a @d miss worse than a false alarm? Like, what if it's a @e smoke detector?
+Go break something. I'll see you in @f lesson three.

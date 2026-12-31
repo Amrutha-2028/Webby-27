@@ -1,0 +1,8 @@
+// node shot.js L pick t t t | node shot.js L all from to workers | node shot.js L mids
+const {chromium}=require('playwright'),fs=require('fs');const [,,L,mode,...a]=process.argv;(async()=>{const b=await chromium.launch();
+const open=async()=>{const p=await b.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>console.log(m.text()));p.on('requestfailed',r=>console.log('FAIL',r.url()));await p.goto(`file://${__dirname}/engine.html?L=${L}`);await p.evaluate('ready');return p};
+const go=(p,t)=>p.evaluate(t=>{render(t);return Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))},t);
+const d=process.env.OUT||`out/s${L}`;fs.mkdirSync(d,{recursive:true});
+if(mode!='all'){const p=await open();let T=a.map(Number);if(mode=='opens')T=await p.evaluate(w=>D.scenes.filter(s=>w.includes(s.id)).map(s=>s.t0+1.75),a);if(mode=='mids')T=await p.evaluate(()=>D.scenes.flatMap(s=>{const c=[...new Set(Object.values(s.cues))].sort((x,y)=>x-y),m=c[Math.floor(c.length/2)]??(s.t0+s.t1)/2;return[Math.min(m+.55,s.t1-.6),s.t1-.35]}));let i=0;for(const t of T){await go(p,t);await p.screenshot({path:`${d}/${mode=='mids'?String(i++).padStart(2,'0'):'t'+t.toFixed(2).padStart(6,'0')}.jpg`,type:'jpeg',quality:82})}console.log(T.length,'stills')}
+else{const F=+a[0],N=+a[1],w=+a[2]||4,T0=Date.now();await Promise.all([...Array(w)].map(async(_,k)=>{let p=await open();for(let i=F+k;i<N;i+=w){const f=`${d}/f${String(i).padStart(4,'0')}.jpg`;if(fs.existsSync(f)&&fs.statSync(f).size>9999)continue;await go(p,i/12);await p.screenshot({path:f,type:'jpeg',quality:94})}}));console.log(L,N-F,'frames',(Date.now()-T0)/1000,'s')}
+await b.close()})()

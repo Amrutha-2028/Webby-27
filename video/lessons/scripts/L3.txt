@@ -1,0 +1,41 @@
+# scale green
+People say a computer can't be unfair, because it's @a just math.
+But the math learned from @b us. Our data, our photos, our choices. So it can pick up our @c mistakes too.
+# garbage cream
+There's an old saying. @a Garbage in, garbage out.
+@b Look at this hospital list. See anything weird? ~1.0
+@c This patient is two hundred and fifty years old. @d This one has no age at all. And @e this date is written a totally different way.
+A model won't raise its hand and ask about it. It just @f learns from that.
+# missing white
+Next question. @a Who's missing?
+If you do a survey online, you @b lose everybody who doesn't have internet.
+If you train a voice tool on @c just a few accents, it might @d mishear everybody else.
+The people who got left out usually get @e more of the errors.
+# labels grey
+Labels come from people too, and people @a don't always agree.
+Say somebody posts, @b wow, you're actually early for once.
+One person labels it @c joking. Another person says @d rude. So who's right?
+Or, okay, is a @e hot dog a sandwich? Somebody has to decide, and the AI learns @f whatever they picked.
+# shades mint
+This isn't just about hot dogs. In [2018|twenty eighteen], a study called @a Gender Shades tested tools that analyze faces.
+For lighter-skinned men, the error rate was @b [0.8%|zero point eight percent]. For darker-skinned women, it was as high as @c [34.7%|thirty-four point seven percent].
+@d Amazon was building a hiring tool, and dropped it after it @e put women at a disadvantage.
+Nobody has to be trying to be unfair. @f It can still happen.
+# audit navy
+So let's audit one. @a Ninety cat photos. @b Ten dog photos. Who's gonna have a bad time? ~0.8
+@c Yep. Dogs.
+# hidden lavender
+On a made-up test, it got nineteen out of twenty @a cats, and only @b nine out of twenty dogs.
+But the overall score says @c seventy percent, which sounds kind of fine!
+Train it on @d fifty-fifty instead, and dogs jump to @e seventeen out of twenty.
+So don't trust @f one big number. It can hide the group that's struggling.
+# charts warm
+Charts help with this. @a Here's who is in some data, by age. @b Thirty, @c forty-five, @d eighteen, and @e four.
+Only four people are over sixty. You can @f see the problem in one second.
+Fixing the balance helps. It @g doesn't guarantee it's fair, though.
+# three blue
+So here's your three-question check. @a Who's in the data? @b Who gets the errors? And @c who checked it?
+# honors green
+Try it on this one. A school wants AI to @a suggest kids for the honors program, based on @b who got picked before.
+@c Who's in that data? @d Who might get missed? And what's @e one thing you'd change before anybody uses it?
+Talk about that one. I'll see you in @f lesson four.

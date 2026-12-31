@@ -1,0 +1,34 @@
+# volcano teal
+Watch this. @a Tell me about volcanoes.
+And you get a @b giant wall of text. Is it wrong? No. Did it help you study? @c Also no.
+Now try this. @d Explain why volcanoes erupt to a ninth grader, in five bullets, then ask me two quiz questions.
+@e That one, you can actually use.
+# prompt paleblue
+What you type is called a @a prompt. It goes into the @b model, and an @c answer comes out.
+Change the words, and the answer changes. Even the @d same prompt can give you different answers.
+# four white
+A strong prompt has four parts. @a Goal. What do you need? @b Context. Who's it for, and what do you already know?
+@c Format. How long, and what shape? And @d limits. What should it avoid?
+# build cream
+Put them together, and it sounds like this. @a Help me practice fractions. @b I'm in ninth grade, and I mix up the denominators. @c Give me five problems. And @d don't show the answers yet.
+One rule, though. @e Leave out your real name, and anything private.
+# refine white
+You don't have to get it right the first time. @a Just talk back to it.
+@b Simpler, please. @c Give me an example from sports. @d What did you assume?
+Change @e one thing at a time, so you can tell what worked.
+# halluc blush
+Now, the big warning. It writes what @a sounds likely. @b Not what's been checked.
+So sometimes it just @c makes stuff up. That's called a @d hallucination. And it sounds just as confident.
+In [2023|twenty twenty-three], some @e lawyers in New York turned in court cases that a chatbot invented. The cases @f weren't real. The @g fine was.
+# verify teal
+So before you trust it, circle four things. @a Names. @b Dates. @c Numbers. And @d quotes.
+Then look them up somewhere solid. @e A textbook, a library database, or an official site.
+And if it gives you a source, @f open it. Make sure it really says that.
+# moon night
+Let's try one. The AI says the moon @a makes its own light, it's about @b [384,000|three hundred eighty-four thousand] kilometers away, and it causes @c much of Earth's tides.
+Two of those are right. Which one's wrong? ~1.6
+@d It's the light. The moon just @e reflects the sun.
+See how @f one fake fact can hide right next to two real ones?
+# exit black
+Before you go. Turn @a help with history into a strong prompt. @b Name one kind of claim you'd always check. And @c say where you'd check it.
+A better prompt helps, but @d it doesn't replace checking. See you in lesson six.
