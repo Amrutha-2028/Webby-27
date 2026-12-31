@@ -38,7 +38,7 @@ To remake a lesson:
 
 1. `say.py 0 1` records the voice, `hear.py N` checks the words against the script, `align.py N` finds when each word starts.
 2. `make.sh N prep` sets the timing, mouth shapes, paper pieces and sounds.
-3. `make.sh N render` draws the frames and makes the video.
+3. `make.sh N render` draws the frames and makes the video. `gaps.py N` lists empty stretches, `overlap.py` lists labels that run into each other.
 
 Not stored here: the videos, `tex/`, `fonts/`, `sp/`, `clip/`, `crop/`, `voice/` and the models.
 
