@@ -322,12 +322,14 @@ a.stat { display: flex; align-items: center; gap: 4px; min-height: 44px; color: 
 .bar a.ai-lab-link {
   font-family: Barlow, sans-serif;
   font-weight: 600;
-  color: #fff;
+  color: var(--ink);
   text-decoration: none;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
 .bar a.ai-lab-link:hover {
-  color: #ffd97a;
+  color: var(--trail);
+  text-decoration: underline;
   text-decoration: none;
 }

@@ -32,7 +32,7 @@ body {
 }
 
 .tmachine-root {
-  --tmachine-bg: #0e0b2b;
+  --tmachine-bg: #19143f;
   --tmachine-panel: #1d1852;
   --tmachine-panel-raised: #2b2468;
   --tmachine-line: #ffffff2b;
@@ -126,7 +126,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: center;
   gap: 12px;
   margin-bottom: 34px;
   padding-bottom: 18px;
@@ -137,6 +137,7 @@ body {
   font-size: clamp(27px, 3cqw, 34px);
   font-weight: 700;
   letter-spacing: -.035em;
+  text-align: center;
 }
 
 .tmachine-root .tmachine-subtitle {
