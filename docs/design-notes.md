@@ -16,7 +16,7 @@
 ## Rules
 
 - Every page sits in the same straight-cut mountains, light or dark. Units move from blue to purple. Yellow is only for finished things and right answers.
-- Dot stands at the student's current stop, on the game's summit, and on the finish screen.
+- The goat stands at the student's current stop, on the peak at the top of the plan, and on the finish screen.
 - Square stop with a number = lecture. Diamond stop = game. Outline only = locked.
 - Titles use Barlow Condensed and everything else uses Barlow, a typeface drawn from California highway signs.
 - Long Shot is its own place: a long valley at dusk, the same in light and dark mode. Points are distance. Each answer moves the goat on from where it stopped and leaves a flag, and a perfect round reaches the summit.
@@ -24,9 +24,9 @@
 ## Credits
 
 - Barlow and Barlow Condensed: SIL Open Font License (license file is in `fonts/`).
-- Icons and Dot the mascot: drawn for this project.
+- Icons, the goat, and Dot (the version 1 mascot): original drawings made in code with AI help.
 - Curriculum and slide titles: our team document.
-- AI use: Claude Code helped research, write the code and draft the Long Shot prompts. The team still needs to review the answers.
+- AI use: see `references.md`.
 
 ## Version 2 (the current site)
 

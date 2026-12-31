@@ -13,7 +13,8 @@ Open `index.html` in a browser. There is nothing to install.
 | Colours and sizes | top of `css/style.css` |
 | Activity cards and quiz questions | `data/practice.js` |
 | The goat | `js/goat.js` |
-| Icons and ridges | `js/art.js` |
+| Badge names | `data/curriculum.js` (`badge` in each unit) |
+| Icons and hills | `js/art.js` |
 
 After editing a data file, run `node tests/check-data.js` to catch mistakes.
 
@@ -31,13 +32,13 @@ Load `data/curriculum.js` and `js/progress.js`, then use:
 - `Progress.lessonDone(3)`: true when lesson 3's lecture and game are both finished
 - `Progress.best(3)`: best Long Shot score for lesson 3, out of 400
 
-A finished lecture is worth 20 points, and each right quiz answer 5. A game is worth its best score divided by 10, so up to 40. Progress is saved in the student's browser.
+A finished lecture is worth 20 points, each right quiz answer 5, and each card sorted right 2. A game is worth its best score divided by 10, so up to 40. Progress is saved in the student's browser.
 
 ## Not built yet
 
-Real slides and videos, badges and the leaderboard. The quiz questions and activity cards are examples based on the slide notes, so check them against the final slides.
+Real slides and videos, and the leaderboard. The quiz questions and activity cards are examples based on the slide notes, so check them against the final slides.
 
-See `docs/design-notes.md` for the research and sources.
+Sources, images and AI use are listed in `docs/references.md`. `docs/design-notes.md` explains what we took from each one.
 
 ## Version 1
 

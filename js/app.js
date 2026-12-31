@@ -14,6 +14,7 @@ function drawBar() {
   document.getElementById("lit").innerHTML = `<b>${lit}/${LESSONS.length}</b> <span class="long">lessons</span>`;
   document.getElementById("finds").innerHTML = `<b>${Progress.findCount()}</b> finds`;
   document.getElementById("points").innerHTML = `<b>${Progress.points()}</b> <span class="long">points</span><span class="short">pts</span>`;
+  checkBadges();
 }
 
 const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;

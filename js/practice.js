@@ -10,7 +10,7 @@ function renderPractice(root, lesson, earned) {
       : q.spot ? { kind: "spot", ask: q.q, options: q.spot.map((text, i) => ({ text, good: i === q.bad })), why: q.why }
       : { kind: "one", ask: q.q, options: shuffle([q.right, ...q.wrong]).map(text => ({ text, good: text === q.right })), why: q.why })];
   const cards = set.sort.length, results = [];
-  let at = 0, right = 0;
+  let at = 0, right = 0, sorted = 0;
   root.innerHTML = `<div class="player practice u${lesson.unit + 1}">
     ${landArt(lesson.number)}
     <div class="player-top">
@@ -52,7 +52,7 @@ function renderPractice(root, lesson, earned) {
 
   function answer(chosen) {
     const s = steps[at], good = buttons().every((b, i) => s.options[i].good === chosen.includes(b));
-    if (good && s.kind !== "sort") right++;
+    if (good) s.kind === "sort" ? sorted++ : right++;
     results[at] = good ? "lit" : "missed";
     buttons().forEach((b, i) => {
       b.disabled = true;
@@ -75,6 +75,7 @@ function renderPractice(root, lesson, earned) {
   }
 
   function finish(skipped) {
+    earned += Progress.finishSort(lesson.number, sorted);
     earned += Progress.finishQuiz(lesson.number, right); drawBar();
     root.innerHTML = `<div class="result u${lesson.unit + 1}">
       ${landArt(lesson.number)}

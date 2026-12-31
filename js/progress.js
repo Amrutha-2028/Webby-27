@@ -35,3 +35,14 @@ const Progress = {
 };
 const gamePoints = score => Math.round(score / 10);
 Progress.load();
+
+// Activity points and unit badges
+const SORT_POINTS = 2;
+Progress.finishSort = function (n, right) {
+  const sorts = (this.data.sorts = this.data.sorts || {}), old = sorts[n] || 0;
+  sorts[n] = Math.max(old, right); this.save();
+  return Math.max(0, right - old) * SORT_POINTS;
+};
+Progress.unitDone = function (u) { return LESSONS.filter(l => l.unit === u).every(l => this.lessonDone(l.number)); };
+const oldPoints = Progress.points;
+Progress.points = function () { return oldPoints.call(this) + Object.values(this.data.sorts || {}).reduce((a, b) => a + b * SORT_POINTS, 0); };

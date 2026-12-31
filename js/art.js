@@ -9,7 +9,8 @@ const ICON = {
   moon: svgIcon('<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>'),
   arrow: svgIcon('<path d="M4 12h16M13.500 5.500 20 12l-6.500 6.500"/>'),
   check: svgIcon('<path d="m5 12.500 4.500 4.500L19 7"/>'),
-  close: svgIcon('<path d="M6 6l12 12M18 6 6 18"/>')
+  close: svgIcon('<path d="M6 6l12 12M18 6 6 18"/>'),
+  badge: svgIcon('<circle cx="12" cy="9" r="6"/><path d="M8.500 14 7 21l5-2.500 5 2.500-1.500-7"/>')
 };
 
 // Three rows of straight-cut hills, with the far side of each peak shaded. Different for each seed, the same on every visit.
