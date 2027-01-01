@@ -41,3 +41,32 @@ Sources, images and AI use for the lesson page and Long Shot. Links were read in
 
 - Claude Code (Anthropic) helped research, write the code, and draw the art.
 - It also drafted the Long Shot prompts and answers, the activity cards and the quiz questions. The team still needs to check these against the final slides.
+
+# References
+
+Sources and AI use for the AI Lab. Links were read in December 2026.
+
+## Machine learning and technical sources
+
+- [TensorFlow.js Documentation](https://www.tensorflow.org/js)
+- [TensorFlow.js MobileNet Model](https://github.com/tensorflow/tfjs-models/tree/master/mobilenet)
+- [Sandler et al. (2018), MobileNetV2: Inverted Residuals and Linear Bottlenecks](https://arxiv.org/abs/1801.04381)
+- [Kingma and Ba (2014), Adam: A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)
+
+## Camera and image processing
+
+- [MDN: MediaDevices getUserMedia()](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
+- [MDN: Using Images with Canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Using_images)
+
+## Research and design sources
+
+- [Google Teachable Machine](https://teachablemachine.withgoogle.com/)
+- [Google: Teachable Machine 2.0](https://blog.google/innovation-and-ai/products/teachable-machine/)
+
+## Fonts
+
+- Barlow and Barlow Condensed, SIL Open Font License.
+
+## AI use
+
+- ChatGPT assisted with research and brainstorming, while Claude Code helped find bugs and debug code.
