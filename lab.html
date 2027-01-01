@@ -13,12 +13,39 @@
       aria-labelledby="tmachine-title"
     >
       <header class="tmachine-header">
-        <div>
-          <h2 id="tmachine-title" class="tmachine-title">AI Lab</h2>
+        <a
+          href="index.html"
+          class="tmachine-back-button"
+          aria-label="Back to homepage"
+          title="Back to homepage"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M15 18l-6-6 6-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Back</span>
+        </a>
+
+        <div class="tmachine-header-content">
+          <h2 id="tmachine-title" class="tmachine-title">AI Image Lab</h2>
           <p class="tmachine-subtitle">
             Build a dataset, train your model, and see what it can recognise.
           </p>
         </div>
+
+        <button
+          type="button"
+          id="tmachine-theme-toggle"
+          class="tmachine-theme-toggle"
+          aria-label="Switch to light mode"
+          title="Switch to light mode"
+        ></button>
       </header>
 
       <div id="tmachine-stage" class="tmachine-stage">
@@ -65,6 +92,7 @@
             class="tmachine-preview-panel tmachine-is-locked"
           >
             <h3 class="tmachine-column-label">3. Preview</h3>
+
             <div id="tmachine-preview-screen" class="tmachine-preview-screen">
               <img
                 id="tmachine-preview-image"
@@ -72,6 +100,16 @@
                 alt="Your test picture"
                 hidden
               />
+
+              <video
+                id="tmachine-test-video"
+                class="tmachine-preview-image tmachine-preview-video"
+                autoplay
+                muted
+                playsinline
+                hidden
+              ></video>
+
               <p
                 id="tmachine-preview-placeholder"
                 class="tmachine-preview-placeholder"
@@ -79,6 +117,17 @@
                 Locked. Train your model to open testing.
               </p>
             </div>
+
+            <div id="tmachine-test-camera-box" hidden>
+              <div class="tmachine-camera-actions">
+                <button type="button" id="tmachine-stop-test-camera">
+                  Stop camera
+                </button>
+              </div>
+
+              <p id="tmachine-camera-status" role="status"></p>
+            </div>
+
             <div class="tmachine-preview-actions">
               <label class="tmachine-file-button">
                 <input
@@ -89,7 +138,12 @@
                 />
                 <span>Upload a test picture</span>
               </label>
+
+              <button type="button" id="tmachine-test-camera" disabled>
+                Test with camera
+              </button>
             </div>
+
             <ul
               id="tmachine-confidence-list"
               class="tmachine-confidence-list"
