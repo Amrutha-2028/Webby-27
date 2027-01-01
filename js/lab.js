@@ -21,6 +21,11 @@
   const previewImage = $('preview-image');
   const previewPlaceholder = $('preview-placeholder');
   const previewFile = $('preview-file');
+  const testCameraButton = $('test-camera');
+const testCameraBox = $('test-camera-box');
+const testVideo = $('test-video');
+const stopTestCameraButton = $('stop-test-camera');
+const cameraStatus = $('camera-status');
 
   let classes = [];
   let nextId = 1;
@@ -148,30 +153,119 @@
     onClose?.();
   }
 
-  async function openCamera(video, onClose) {
-    closeCamera();
-    const request = camera.request;
-    camera.onClose = onClose;
+async function openCamera(video, onClose) {
+  closeCamera();
 
-    if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera unavailable');
+  const request = camera.request;
+  camera.onClose = onClose;
 
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: { width: 480, height: 480, facingMode: 'user' },
-      audio: false
-    });
-
-    if (request !== camera.request) {
-      stream.getTracks().forEach(track => track.stop());
-      return false;
-    }
-
-    camera.stream = stream;
-    video.srcObject = stream;
-    await video.play();
-    return true;
+  if (!navigator.mediaDevices?.getUserMedia) {
+    throw new Error('Camera unavailable');
   }
 
-  window.addEventListener('pagehide', closeCamera);
+  const stream = await navigator.mediaDevices.getUserMedia({
+    video: {
+      width: 480,
+      height: 480,
+      facingMode: 'user'
+    },
+    audio: false
+  });
+
+  if (request !== camera.request) {
+    stream.getTracks().forEach(track => track.stop());
+    return false;
+  }
+
+  camera.stream = stream;
+  video.srcObject = stream;
+
+  await video.play();
+
+  return true;
+}
+
+let liveTestActive = false;
+let liveTestFrame = null;
+
+async function startTestCamera() {
+  if (!model || training || liveTestActive) return;
+
+  cameraStatus.textContent = '';
+  testCameraBox.hidden = false;
+  testVideo.hidden = false;
+  previewImage.hidden = true;
+  previewPlaceholder.hidden = true;
+  testCameraButton.disabled = true;
+
+  previewRun++;
+  smoothed = null;
+
+  try {
+  const opened = await openCamera(testVideo, () => {
+  liveTestActive = false;
+
+  if (liveTestFrame) {
+    cancelAnimationFrame(liveTestFrame);
+    liveTestFrame = null;
+  }
+
+  testVideo.hidden = true;
+  testVideo.srcObject = null;
+  testCameraBox.hidden = true;
+
+  previewImage.hidden = true;
+  previewPlaceholder.hidden = false;
+
+  testCameraButton.disabled = !model || training;
+});
+
+    if (!opened) return;
+
+    liveTestActive = true;
+    cameraStatus.textContent = 'Live testing is running.';
+    runLiveTest();
+
+  } catch (error) {
+    console.error('Could not open testing camera:', error);
+
+    closeCamera();
+    testVideo.hidden = true;
+    testVideo.srcObject = null;
+    testCameraBox.hidden = true;
+    previewPlaceholder.hidden = false;
+    testCameraButton.disabled = !model || training;
+
+    cameraStatus.textContent =
+      'Camera unavailable. Allow camera access and try again.';
+  }
+}
+async function runLiveTest() {
+  if (!liveTestActive || !model || training) return;
+
+  if (testVideo.readyState >= 2 && testVideo.videoWidth > 0) {
+    try {
+      const canvas = cropSquare(
+        testVideo,
+        testVideo.videoWidth,
+        testVideo.videoHeight,
+        true
+      );
+
+      await classify(canvas);
+    } catch (error) {
+      console.error('Live camera prediction failed:', error);
+    }
+  }
+
+  if (liveTestActive) {
+    liveTestFrame = requestAnimationFrame(runLiveTest);
+  }
+}
+function stopTestCamera() {
+  closeCamera();
+}
+window.addEventListener('pagehide', closeCamera);
 
   function cropSquare(source, width, height, mirror = false) {
     const canvas = document.createElement('canvas');
@@ -663,6 +757,7 @@
 
     training = true;
     closeCamera();
+    testCameraBox.hidden = true;
     clearModel();
     root.classList.add('tmachine-is-training');
     updateTrainControls();
@@ -671,6 +766,14 @@
     try {
       await Promise.race([visionReady, sleep(20000)]);
       const engine = visionModel ? 'vision' : 'basic';
+      console.log('Training engine:', engine);
+console.log(
+  'Samples per class:',
+  classes.map(c => ({
+    name: c.name,
+    samples: c.samples.length
+  }))
+);
       const total = classes.reduce((sum, c) => sum + c.samples.length, 0);
       let done = 0;
       const features = [];
@@ -720,23 +823,42 @@
   }
 
   function clearModel() {
-    model = null;
-    previewRun++;
-    previewImage.hidden = true;
-    previewImage.removeAttribute('src');
-    previewPlaceholder.hidden = false;
-    previewPlaceholder.textContent = 'Locked. Train your model to open testing.';
-    previewPanel.classList.add('tmachine-is-locked');
-    previewFile.disabled = true;
-    $('confidence-list').textContent = '';
-    setProgress(0);
-    updateTrainControls();
+  closeCamera();
+
+  model = null;
+  liveTestActive = false;
+
+  if (liveTestFrame) {
+    cancelAnimationFrame(liveTestFrame);
+    liveTestFrame = null;
   }
+
+  previewRun++;
+  previewImage.hidden = true;
+  previewImage.removeAttribute('src');
+
+  testVideo.hidden = true;
+  testVideo.srcObject = null;
+
+  previewPlaceholder.hidden = false;
+  previewPlaceholder.textContent = 'Locked. Train your model to open testing.';
+
+  previewPanel.classList.add('tmachine-is-locked');
+  previewFile.disabled = true;
+  testCameraButton.disabled = true;
+  testCameraBox.hidden = true;
+  cameraStatus.textContent = '';
+
+  $('confidence-list').textContent = '';
+  setProgress(0);
+  updateTrainControls();
+}
 
   function unlockPreview() {
     previewPanel.classList.remove('tmachine-is-locked');
     previewPlaceholder.textContent = 'Upload a picture to test your model.';
     previewFile.disabled = false;
+    testCameraButton.disabled = false;
 
     const list = $('confidence-list');
     list.textContent = '';
@@ -784,29 +906,90 @@
     showPrediction(smoothed);
   }
 
-  previewFile.addEventListener('change', async () => {
-    const file = previewFile.files[0];
-    previewFile.value = '';
-    if (!file || !model) return;
+previewFile.addEventListener('change', async () => {
+  const file = previewFile.files[0];
+  previewFile.value = '';
 
-    closeCamera();
+  if (!file || !model) return;
 
-    try {
-      const canvas = await fileToCanvas(file);
-      previewImage.src = canvas.toDataURL('image/jpeg', .9);
-      previewImage.hidden = false;
-      previewPlaceholder.hidden = true;
-      previewRun++;
-      smoothed = null;
-      await classify(canvas);
-    } catch (error) {
-      console.error('Could not test the selected model:', error);
-    }
-  });
+  closeCamera();
 
+  try {
+    const canvas = await fileToCanvas(file);
+
+    previewImage.src = canvas.toDataURL('image/jpeg', 0.9);
+    previewImage.hidden = false;
+    previewPlaceholder.hidden = true;
+
+    previewRun++;
+    smoothed = null;
+
+    await classify(canvas);
+  } catch (error) {
+    console.error('Could not test the selected model:', error);
+  }
+});
+
+testCameraButton.addEventListener('click', startTestCamera);
+stopTestCameraButton.addEventListener('click', stopTestCamera);
   trainButton.addEventListener('click', train);
   $('add-class').addEventListener('click', addClass);
 
   addClass();
   addClass();
 })();
+
+/* theme */
+
+
+const themeButton = document.getElementById("tmachine-theme-toggle");
+const labRoot = document.getElementById("tmachine-root");
+
+const sunIcon = `
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="3.5"
+      fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.55 1.55
+      M17.52 17.52l1.55 1.55M2 12h2.2M19.8 12H22
+      M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55"
+      fill="none" stroke="currentColor" stroke-width="2.2"
+      stroke-linecap="round"/>
+  </svg>`;
+
+const moonIcon = `
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8
+      8.7 8.7 0 1 0 20.2 15.2Z"
+      fill="currentColor"/>
+  </svg>`;
+
+function setLabTheme(theme) {
+  labRoot.dataset.tmachineTheme = theme;
+
+  if (themeButton) {
+    themeButton.innerHTML = theme === "dark" ? sunIcon : moonIcon;
+    themeButton.title = theme === "dark" ? "Light mode" : "Dark mode";
+    themeButton.setAttribute(
+      "aria-label",
+      theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+    );
+  }
+
+  try {
+    localStorage.setItem("tmachine-theme", theme);
+  } catch (error) {}
+}
+
+let savedTheme;
+
+try {
+  savedTheme = localStorage.getItem("tmachine-theme");
+} catch (error) {}
+
+setLabTheme(savedTheme === "light" ? "light" : "dark");
+
+themeButton?.addEventListener("click", () => {
+  setLabTheme(
+    labRoot.dataset.tmachineTheme === "dark" ? "light" : "dark"
+  );
+});
