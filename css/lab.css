@@ -703,3 +703,352 @@ body {
   height: 19px;
   flex-shrink: 0;
 }
+
+.tmachine-root {
+  position: relative;
+  isolation: isolate;
+  background-color: #111747;
+  background-image:
+    linear-gradient(90deg, rgba(120,155,255,.09) 1px, transparent 1px),
+    linear-gradient(rgba(120,155,255,.09) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.tmachine-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .7;
+  background:
+    radial-gradient(circle at 8% 22%, transparent 0 75px, #526bb533 76px 77px, transparent 78px 110px, #526bb522 111px 112px, transparent 113px),
+    radial-gradient(circle at 92% 75%, transparent 0 100px, #789bff33 101px 102px, transparent 103px 145px, #789bff22 146px 147px, transparent 148px),
+    linear-gradient(135deg, transparent 49.8%, #789bff22 50%, transparent 50.2%);
+}
+
+/* Keep the actual interface above background markings */
+.tmachine-root > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.tmachine-root .tmachine-header {
+  min-height: 92px;
+  margin-bottom: 34px;
+  padding: 8px 70px 20px;
+  border-bottom: 3px solid #f7c95c;
+}
+
+/* Workspace layout */
+.tmachine-root .tmachine-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(220px, .8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  width: 100%;
+}
+
+/* Section labels */
+.tmachine-root .tmachine-column-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 17px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #789bff66;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* Class workspace */
+.tmachine-root .tmachine-class-card {
+  padding: 15px;
+  border: 1px solid #789bff;
+  border-left: 4px solid var(--tmachine-accent, #789bff);
+  background: #202b70;
+  box-shadow: 5px 5px 0 #080e35;
+}
+
+.tmachine-root .tmachine-class-list {
+  gap: 16px;
+}
+
+.tmachine-root .tmachine-capture-actions {
+  margin-top: 18px;
+}
+
+.tmachine-root .tmachine-add-class {
+  margin-top: 18px;
+  border: 1px dashed #789bff;
+  background: #1a245e;
+}
+
+/* Training station */
+.tmachine-root .tmachine-train-node {
+  padding: 25px 20px;
+  border: 1px solid #789bff;
+  border-top: 4px solid #f7c95c;
+  background: #202b70;
+  box-shadow: 7px 7px 0 #080e35;
+}
+
+.tmachine-root .tmachine-train-button {
+  min-height: 54px;
+  background: #f7c95c;
+  color: #202653;
+  font-size: 19px;
+}
+
+.tmachine-root .tmachine-train-progress {
+  height: 8px;
+}
+
+/* Preview station */
+.tmachine-root .tmachine-preview-panel {
+  padding: 17px;
+  border: 1px solid #789bff;
+  border-top: 4px solid #789bff;
+  background: #202b70;
+  box-shadow: 7px 7px 0 #080e35;
+}
+
+.tmachine-root .tmachine-preview-screen {
+  border: 2px solid #789bff;
+  background: #151e55;
+}
+
+.tmachine-root .tmachine-preview-actions {
+  gap: 10px;
+}
+
+/* Buttons */
+.tmachine-root button,
+.tmachine-root .tmachine-file-button {
+  border-radius: 2px;
+  transition: transform .16s ease, background-color .16s ease, border-color .16s ease;
+}
+
+.tmachine-root button:hover:not(:disabled),
+.tmachine-root .tmachine-file-button:hover {
+  border-color: #ffda7d;
+  transform: translateY(-2px);
+}
+
+
+.tmachine-root .tmachine-capture-video {
+  border: 1px solid #789bff;
+}
+
+.tmachine-root .tmachine-sample-thumb {
+  border: 1px solid #789bff;
+}
+
+.tmachine-root .tmachine-confidence-track {
+  height: 10px;
+  border: 1px solid #526bb5;
+  background: #111747;
+}
+
+.tmachine-root .tmachine-confidence-fill {
+  background: #f7c95c;
+}
+
+.tmachine-root[data-tmachine-theme="light"] {
+  background-color: #e5edff;
+  background-image:
+    linear-gradient(90deg, rgba(41,53,139,.09) 1px, transparent 1px),
+    linear-gradient(rgba(41,53,139,.09) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.tmachine-root[data-tmachine-theme="light"]::before {
+  background:
+    radial-gradient(circle at 8% 22%, transparent 0 75px, #29358b33 76px 77px, transparent 78px 110px, #29358b22 111px 112px, transparent 113px),
+    radial-gradient(circle at 92% 75%, transparent 0 100px, #29358b33 101px 102px, transparent 103px 145px, #29358b22 146px 147px, transparent 148px),
+    linear-gradient(135deg, transparent 49.8%, #29358b22 50%, transparent 50.2%);
+}
+
+.tmachine-root[data-tmachine-theme="light"] .tmachine-class-card,
+.tmachine-root[data-tmachine-theme="light"] .tmachine-train-node,
+.tmachine-root[data-tmachine-theme="light"] .tmachine-preview-panel {
+  background: #fff;
+  box-shadow: 5px 5px 0 #aebde3;
+}
+
+.tmachine-root[data-tmachine-theme="light"] .tmachine-add-class {
+  background: #dce6ff;
+}
+
+.tmachine-root[data-tmachine-theme="light"] .tmachine-preview-screen {
+  background: #d2ddfa;
+}
+
+@media (min-width: 851px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .tmachine-root {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .tmachine-root .tmachine-header {
+    flex: 0 0 auto;
+  }
+
+  .tmachine-root .tmachine-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .tmachine-root .tmachine-class-column {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .tmachine-root .tmachine-class-list {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .tmachine-root .tmachine-preview-screen {
+    max-height: min(34vh, 300px);
+  }
+}
+
+@media (max-width: 850px) {
+  html,
+  body {
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .tmachine-root {
+    min-height: 100vh;
+    height: auto;
+    overflow: visible;
+    padding: 18px;
+  }
+
+  .tmachine-root .tmachine-header {
+    min-height: 76px;
+    margin-bottom: 24px;
+    padding-left: 55px;
+    padding-right: 55px;
+  }
+
+  .tmachine-root .tmachine-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .tmachine-root .tmachine-class-list {
+    overflow: visible;
+  }
+
+  .tmachine-root .tmachine-train-column {
+    display: block;
+  }
+
+  .tmachine-root .tmachine-preview-screen {
+    max-height: none;
+  }
+}
+
+html,
+body {
+  min-height: 100%;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.tmachine-root {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+}
+.tmachine-root .tmachine-stage {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(200px, .8fr)
+    minmax(0, 1fr);
+  align-items: center;
+}
+.tmachine-root .tmachine-class-column {
+  min-height: 0;
+}
+
+.tmachine-root .tmachine-class-list {
+  overflow: visible;
+  min-height: 0;
+}
+.tmachine-root .tmachine-class-card {
+  padding: 10px 12px;
+}
+
+.tmachine-root .tmachine-capture-actions {
+  margin-top: 12px;
+}
+
+.tmachine-root .tmachine-sample-thumb {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+}
+
+.tmachine-root .tmachine-preview-screen {
+  max-height: min(30vh, 270px);
+}
+
+@media (min-width: 851px) and (max-height: 760px) {
+  .tmachine-root {
+    padding-top: 12px;
+    padding-bottom: 18px;
+  }
+
+  .tmachine-root .tmachine-header {
+    min-height: 70px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+  }
+
+  .tmachine-root .tmachine-column-label {
+    margin-bottom: 9px;
+  }
+
+  .tmachine-root .tmachine-preview-screen {
+    max-height: 240px;
+  }
+}
+
+/* More classes/content can extend the page */
+@media (max-width: 850px) {
+  .tmachine-root .tmachine-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tmachine-root .tmachine-preview-screen {
+    max-height: none;
+  }
+}
