@@ -40,7 +40,7 @@ To remake a lesson:
 2. `make.sh N prep` sets the timing, mouth shapes, paper pieces and sounds.
 3. `make.sh N render` draws the frames and makes the video. `gaps.py N` lists empty stretches, `overlap.py` lists labels that run into each other.
 
-Not stored here: the videos, `tex/`, `fonts/`, `sp/`, `clip/`, `crop/`, `voice/` and the models.
+The finished videos are in `../videos`, in a lighter version for the site. Not stored here: `tex/`, `fonts/`, `sp/`, `clip/`, `crop/`, `voice/` and the models.
 
 ### Clip credits
 All from NASA (images.nasa.gov). NASA doesn't endorse this project.

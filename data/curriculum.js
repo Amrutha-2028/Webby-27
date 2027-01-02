@@ -3,7 +3,8 @@
    To add finished slides to a lesson:
      1. Save them as slides/lesson-1/01.png, 02.png ... 10.png
      2. Set that lesson's  slidesReady: true
-   To add a video: put the file in the project and set  video: "videos/lesson-1.mp4"  */
+   To add a video: save it as videos/lesson-8.mp4, with a still from it as videos/lesson-8.jpg,
+   and set that lesson's  video: "videos/lesson-8.mp4"  */
 
 const SITE = { name: "MindWire" }; // working title from the team's name list
 
@@ -17,13 +18,13 @@ const UNITS = [
         title: "What AI Actually Does (and Doesn’t)",
         learn: "Tell rules from learning, and spot hype before you believe it.",
         slides: ["What AI Actually Does (and Doesn’t)", "Where Have You Met AI Today?", "Rules vs. Learning", "Sort It: Rule or Learned?", "Narrow AI: One Job at a Time", "Predictive vs. Generative AI", "Pattern Matching Is Not Human Thinking", "AI Doing Real Good", "Spot the Hype", "Exit Ticket"],
-        slidesReady: false, video: ""
+        slidesReady: false, video: "videos/lesson-1.mp4"
       },
       {
         title: "Training on Examples",
         learn: "See how examples, labels and a neural network turn into a prediction.",
         slides: ["Training on Examples", "Learning From Examples", "Data, Features and Labels", "Predict the Mystery Fruit", "Inside a Neural Network", "Build Your Own Image Classifier", "Break Your Model", "Why Did It Fail?", "Go Deeper: Three Ways to Learn", "Go Deeper: Is Accuracy Enough?"],
-        slidesReady: false, video: ""
+        slidesReady: false, video: "videos/lesson-2.mp4"
       }
     ]
   },
@@ -36,13 +37,13 @@ const UNITS = [
         title: "Data Quality and Hidden Bias",
         learn: "Audit a dataset and ask who is missing from it.",
         slides: ["Data Quality and Hidden Bias", "Garbage In, Garbage Out", "Who Is Missing?", "Labels Are Human Choices", "When Bias Hits Real Life", "Audit the Dataset", "Lopsided vs. Balanced", "Charts Can Reveal Bias", "The 3-Question Fairness Check", "You Be the Auditor"],
-        slidesReady: false, video: ""
+        slidesReady: false, video: "videos/lesson-3.mp4"
       },
       {
         title: "Recommendation Feeds & Echo Chambers",
         learn: "Work out why you saw that post, and how to widen what you see.",
         slides: ["Recommendation Feeds & Echo Chambers", "Why Did I See That?", "Signals You Send", "Predict, Show, Learn, Repeat", "Feed Simulator: Round 1", "Feed Simulator: Round 2", "Echo Chambers", "Compare Two Profiles", "Take Back Some Control", "Exit Ticket"],
-        slidesReady: false, video: ""
+        slidesReady: false, video: "videos/lesson-4.mp4"
       }
     ]
   },
@@ -55,13 +56,13 @@ const UNITS = [
         title: "Writing Better Prompts & Checking Facts",
         learn: "Build a prompt with a goal, context, format and limits, then verify the answer.",
         slides: ["Writing Better Prompts & Checking Facts", "What Is a Prompt?", "Vague vs. Structured", "Four Parts of a Strong Prompt", "Prompt Builder", "Follow Up and Refine", "Why Models Make Things Up", "Verify Before You Trust", "Find the Error", "Exit Ticket"],
-        slidesReady: false, video: ""
+        slidesReady: false, video: "videos/lesson-5.mp4"
       },
       {
         title: "AI in Writing, Art, Music & Video",
         learn: "See how generative tools remix patterns, and label your work honestly.",
         slides: ["AI in Writing, Art, Music & Video", "Meet Generative AI", "Remixing Patterns", "Spot the Pattern", "Sound and Video", "Idea Generator", "Who Owns It?", "Originality and Respect", "Label and Credit", "Create and Disclose"],
-        slidesReady: false, video: ""
+        slidesReady: false, video: "videos/lesson-6.mp4"
       }
     ]
   },
@@ -74,7 +75,7 @@ const UNITS = [
         title: "Privacy, Accounts & Digital Footprints",
         learn: "Know what a prompt gives away, and strip it out before you send.",
         slides: ["Privacy, Accounts & Digital Footprints", "Your Digital Footprint", "What Happens to a Prompt?", "Accounts and Permissions", "The Trade-off", "Practice Privacy Page", "Clean This Prompt", "Never-Share List", "If You Already Shared It", "Exit Ticket"],
-        slidesReady: false, video: ""
+        slidesReady: false, video: "videos/lesson-7.mp4"
       },
       {
         title: "Deepfakes, Misinformation & Sycophancy",

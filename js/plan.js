@@ -138,7 +138,7 @@ function toggleCard(root, button) {
   if (wasOpen) return;
   const s = STOPS[button.dataset.stop], l = s.lesson, done = Progress.done(s), open = Progress.open(s);
   const before = STOPS[s.index - 1];
-  const what = s.kind === "lecture" ? `${l.learn} 10 slides, a quick activity and a quiz.` : "4 prompts about this lesson. Any right answer scores, and the ones fewer people think of score more.";
+  const what = s.kind === "lecture" ? `${l.learn} ${l.video ? "A video, 10" : "10"} slides, a quick activity and a quiz.` : "4 prompts about this lesson. Any right answer scores, and the ones fewer people think of score more.";
   const card = document.createElement("div");
   card.className = "card " + (open ? "" : "shut");
   card.innerHTML = `<h3>${s.kind === "lecture" ? l.title : `Long Shot, round ${l.number}`}</h3>

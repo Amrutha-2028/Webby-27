@@ -1,8 +1,9 @@
-/* The lecture player. Shows a placeholder until the real slides are added (see data/curriculum.js). */
+/* The lecture player. Opens on the video if the lesson has one. Shows a placeholder for anything
+   that has not been added yet (see data/curriculum.js). */
 
 function renderLecture(root, lesson) {
   const total = lesson.slides.length;
-  let at = 0, mode = "slides";
+  let at = 0, mode = lesson.video ? "video" : "slides", watched = 0; // watched: where the video was when they switched to slides
   root.innerHTML = `<div class="player u${lesson.unit + 1}">
     ${landArt(lesson.number)}
     <div class="player-top">
@@ -17,13 +18,17 @@ function renderLecture(root, lesson) {
   const $ = s => root.querySelector(s);
 
   function draw() {
+    const playing = $("#stage video");
+    if (playing) watched = playing.currentTime;
     root.querySelectorAll(".ticks i").forEach((t, i) => (t.className = i <= at ? "on" : ""));
     root.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
     const file = `slides/lesson-${lesson.number}/${String(at + 1).padStart(2, "0")}.png`;
     $("#stage").innerHTML = mode === "video"
-      ? lesson.video ? `<video controls src="${lesson.video}"></video>` : `<div class="blank"><h2>${lesson.title}</h2><p>The lesson video goes here.</p></div>`
+      ? lesson.video ? `<video controls playsinline preload="metadata" poster="${lesson.video.replace(".mp4", ".jpg")}" src="${lesson.video}" aria-label="Lesson ${lesson.number} video: ${lesson.title}"></video>` : `<div class="blank"><h2>${lesson.title}</h2><p>The lesson video goes here.</p></div>`
       : lesson.slidesReady ? `<img src="${file}" alt="Slide ${at + 1}: ${lesson.slides[at]}">`
       : `<div class="blank"><h2>${lesson.slides[at]}</h2><p>Slide ${at + 1} goes here.</p></div>`;
+    if (watched && $("#stage video")) $("#stage video").currentTime = watched;
+    $(".ticks").classList.toggle("off", mode === "video");
     $("#count").textContent = mode === "video" ? "Video" : `${at + 1} of ${total}`;
     $("#back").disabled = mode === "slides" && at === 0;
     $("#next").textContent = mode === "video" || at === total - 1 ? "On to practice" : "Next";

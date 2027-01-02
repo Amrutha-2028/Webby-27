@@ -35,9 +35,11 @@ Sources, images and AI use for the lesson page and Long Shot. Links were read in
 
 ## Images
 
-- No stock photos or outside images. The goat, mountains and icons are original drawings made in code with AI help.
+- No stock photos. The goat, mountains and icons are original drawings made in code with AI help.
+- The lesson videos use short NASA clips and paper textures from ambientCG. Each one is listed in `video/README.md`.
 
 ## AI use
 
 - Claude Code (Anthropic) helped research, write the code, and draw the art.
+- It also wrote the code and scripts for the lesson videos. The voice is an AI voice, Chatterbox by Resemble AI.
 - It also drafted the Long Shot prompts and answers, the activity cards and the quiz questions. The team still needs to check these against the final slides.

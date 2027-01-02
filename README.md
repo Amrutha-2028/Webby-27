@@ -20,7 +20,7 @@ After editing a data file, run `node tests/check-data.js` to catch mistakes.
 
 **Add slides:** save them as `slides/lesson-1/01.png` to `10.png`, then set `slidesReady: true` for that lesson in `data/curriculum.js`.
 
-**Add a video:** put the file in the project and set `video: "videos/lesson-1.mp4"` for that lesson.
+**Add a video:** save it as `videos/lesson-8.mp4`, with a still from it as `videos/lesson-8.jpg`, and set `video: "videos/lesson-8.mp4"` for that lesson. Lessons 1 to 7 have videos. Their source is in `video`.
 
 **See every lesson while testing:** use "Unlock every lesson" at the bottom of the plan.
 
@@ -36,7 +36,7 @@ A finished lecture is worth 20 points, each right quiz answer 5, and each card s
 
 ## Not built yet
 
-Real slides and videos, and the leaderboard. The quiz questions and activity cards are examples based on the slide notes, so check them against the final slides.
+Real slides, the videos for lessons 8 to 10, and the leaderboard. The quiz questions and activity cards are examples based on the slide notes, so check them against the final slides.
 
 Sources, images and AI use are listed in `docs/references.md`. `docs/design-notes.md` explains what we took from each one.
 

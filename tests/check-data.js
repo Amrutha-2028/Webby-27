@@ -14,6 +14,7 @@ PRACTICE.forEach((p, i) => {
     if (!q.q || !q.why || !ok) problems.push(`${at}: check the question "${q.q}"`);
   });
 });
+lessons.forEach(l => l.video && [l.video, l.video.replace(".mp4", ".jpg")].forEach(f => fs.existsSync(path.join(__dirname, "..", f)) || problems.push(`${l.title}: ${f} is missing`)));
 lessons.forEach(l => l.slides.length === 10 || problems.push(`${l.title}: ${l.slides.length} slides, expected 10`));
 ROUNDS.flat().forEach(p => {
   if (p.a.length !== 5) problems.push(`${p.ask}: needs 5 groups`);
